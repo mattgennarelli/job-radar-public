@@ -1,0 +1,66 @@
+# Task 0 results (2026-10-14). verified: true = a live API call returned jobs.
+default_tags: [finance]   # applied to entries without their own tags; used to map user criteria -> sources
+
+workday:
+  - {name: Golub Capital,   host: wd501.myworkdaysite.com,            tenant: golubcapital, site: Golub_Capital_Careers, verified: true}   # 30 jobs; CXS works on myworkdaysite host
+  - {name: Antares Capital, host: antares.wd5.myworkdayjobs.com,      tenant: antares,      site: antares,               verified: true, blocked: true}   # 19
+  - {name: Houlihan Lokey,  host: hl.wd1.myworkdayjobs.com,           tenant: hl,           sites: [Corporate, Lateral, Campus], verified: true, blocked: true}  # 26/94/26
+  - {name: FTI Consulting,  host: fticonsulting.wd108.myworkdayjobs.com, tenant: fticonsulting, site: FTIConsultingCareers, verified: true}  # 249
+  - {name: Ares Management, host: aresmgmt.wd1.myworkdayjobs.com,     tenant: aresmgmt,     site: External,              verified: true, blocked: true}   # 243
+  - {name: Blue Owl,        host: blueowl.wd1.myworkdayjobs.com,      tenant: blueowl,      site: blueowl,               verified: true, blocked: true}   # 50
+  - {name: Fortress,        host: fortress.wd503.myworkdayjobs.com,   tenant: fortress,     site: Careers,               verified: true}   # 9
+  - {name: Stout,           host: stout.wd5.myworkdayjobs.com,        tenant: stout,        site: Stout-Careers,         verified: true, blocked: true}   # 41 (Experienced-Careers site is a subset; Student-Careers = interns, skipped)
+  - {name: Harris Williams, host: pnc.wd5.myworkdayjobs.com,          tenant: pnc,          site: HarrisWilliams,         slug: harriswilliams, exclude_location_regex: "Sixpoint", verified: true, blocked: true}   # 19 on site; 18 are Harris Williams, 1 is Sixpoint Partners (checked all details 2026-10-14) -> excluded by location text
+  - {name: Baker Tilly,     host: bakertilly.wd5.myworkdayjobs.com,   tenant: bakertilly,   site: BTCareers,              verified: true, blocked: true}   # 458
+  - {name: Plante Moran,    host: plantemoran.wd1.myworkdayjobs.com,  tenant: plantemoran,  site: pmexternalcareers,     verified: true, blocked: true}   # 156 jobs, live CXS call 2026-11-25; site name from careers.plantemoran.com apply links
+  - {name: Piper Sandler,   host: pipersandler.wd501.myworkdayjobs.com, tenant: pipersandler, site: Piper_Sandler_Careers, verified: true}   # 45 jobs, live CXS call 2026-11-25; site name from pipersandler.com/careers
+
+greenhouse:
+  - {name: Audax Group,          token: audaxgroup,           verified: true}   # 14
+  - {name: TPG (incl. Twin Brook / Angelo Gordon), token: tpgcareers, verified: true}   # 17
+  - {name: GTCR,                 token: gtcr,                 allow_zero: true, verified: true}   # valid board, 0 jobs as of 2026-10-14 -- keep watched
+  - {name: HPS Investment Partners, token: hpsinvestmentpartners, verified: true}   # 1 (low volume)
+  - {name: Abacus Finance Group, token: abacusfinancegroup, allow_zero: true, verified: true}   # direct lender; valid board (name matches), 0 jobs as of 2026-11-23 -- keep watched
+  - {name: Lincoln International, token: lincolninternational, verified: true}   # 41
+  - {name: William Blair,        token: williamblair,         verified: true}   # 56
+
+lever:
+  - {name: Thoma Bravo, slug: thomabravo, allow_zero: true, verified: true}   # valid board (bogus slugs 404), 0 postings as of 2026-10-14
+
+paylocity:
+  - {name: Monroe Capital, slug: monroe, guid: 77341b4e-fd21-4a4e-9c1d-aab28fb3fa30, verified: true}   # 9 jobs; parses window.pageData, fails loudly on shape change
+
+oracle:   # Oracle Recruiting Cloud (public candidate-experience REST API behind the careers site); live list calls 2026-11-27
+  - {name: Grant Thornton, host: ehzq.fa.us2.oraclecloud.com, slug: grantthornton, site: CX_1, verified: true}   # 165 (complete listing)
+  - {name: BDO,            host: ebqb.fa.us2.oraclecloud.com, slug: bdo,           site: BDOExperiencedCareers, verified: true}   # 620; BDOEntryLevelCareers returns the same 620 requisitions, so one site
+  - {name: CBIZ,           host: ebez.fa.us2.oraclecloud.com, slug: cbiz,          site: CX_1, verified: true}   # 162
+
+adzuna:   # aggregator backstop; commercial use needs an Adzuna agreement before charging anyone
+  - key: example-search
+    enabled: true
+    wheres: [Dallas, Austin]
+    max_calls: 4
+    pages: 1
+    max_days_old: 2
+    tags: [example]
+    queries: ["demand planner", "procurement analyst"]
+unresolved:
+  Twin Brook: "Covered by TPG Greenhouse board above (no separate Twin Brook board found)."
+  Churchill (Nuveen): "No ATS found (Nuveen/TIAA careers portal). Adzuna."
+  Maranon Capital: "site unreachable on probe (2026-11-23), no GH/Lever/Ashby board; now part of Eldridge. Adzuna."
+  NXT Capital: "postings live under ORIX USA; probed GH/Lever/Ashby and Workday tenants orix/orixusa (host answers, site name not discoverable; every guessed site returns the same 422), careers pages are JS-rendered. No verified feed. Adzuna."
+  Varagon: "now Man Group (man.com/varagon); no board under GH/Lever/Ashby. Adzuna."
+  Comvest: "no careers/ATS link on site; no GH/Lever/Ashby board. Adzuna."
+  Brightwood Capital: "UKG Ready (secure4.saashr.com/ta/6022796.careers), no connector. Adzuna."
+  Madison Dearborn: "no ATS link found on site. Adzuna."
+  Wind Point: "site SSL error on probe; no ATS found. Adzuna."
+  Water Street: "no ATS found. Adzuna."
+  Sterling Partners: "no ATS found (Greenhouse slug `sterling` is Sterling Brands, wrong company). Adzuna."
+  Pritzker Private Capital: "no ATS found. Adzuna."
+  Deloitte: "own system (apply.deloitte.com). Adzuna."
+  EY: "SuccessFactors (careers.ey.com), no clean JSON. Adzuna."
+  KPMG: "own system (kpmguscareers.com). Adzuna."
+  Kroll: "careers.kroll.com is a custom Sitecore site (/Job/<city>/<title>/<id>), no JSON ATS found 2026-11-25. Adzuna."
+  Alvarez & Marsal: "careers.alvarezandmarsal.com returns 403 to probes; no ATS identified 2026-11-25. Adzuna."
+  RSM: "own system (rsmus.com/careers, JS-rendered, no ATS link in page). Adzuna."
+  Crowe: "careers.crowe.com / crowe.com return 403 to probes; no GH/Lever/Ashby/Workday found 2026-11-25. Adzuna."

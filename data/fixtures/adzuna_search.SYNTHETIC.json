@@ -1,0 +1,58 @@
+{
+ "__SYNTHETIC__": "hand-built from Adzuna docs; replace with a real response once ADZUNA keys exist",
+ "count": 3,
+ "results": [
+  {
+   "id": "4900000001",
+   "title": "Associate, <strong>Private Credit</strong>",
+   "company": {
+    "display_name": "Example Credit Partners",
+    "__SYNTHETIC__": true
+   },
+   "location": {
+    "display_name": "Chicago, Cook County",
+    "area": [
+     "US",
+     "Illinois",
+     "Cook County",
+     "Chicago"
+    ]
+   },
+   "redirect_url": "https://www.adzuna.com/land/ad/4900000001?se=abc&v=123",
+   "created": "2026-10-13T14:02:11Z",
+   "description": "Support direct lending underwriting. 2+ years of experience in credit or investment banking. Salary $110,000 - $140,000 a year ...",
+   "salary_min": 110000.0,
+   "salary_max": 140000.0,
+   "salary_is_predicted": "0"
+  },
+  {
+   "id": "4900000002",
+   "title": "Valuation Associate",
+   "company": {
+    "display_name": "Example Advisory LLC"
+   },
+   "location": {
+    "display_name": "Chicago, IL"
+   },
+   "redirect_url": "https://www.adzuna.com/land/ad/4900000002?se=def",
+   "created": "2026-10-12T09:00:00Z",
+   "description": "Valuation &amp; opinions group. 1-3 years experience.",
+   "salary_min": 95000.0,
+   "salary_max": 95000.0,
+   "salary_is_predicted": "1"
+  },
+  {
+   "id": "4900000003",
+   "title": "Credit Analyst (Remote)",
+   "company": {
+    "display_name": "Example Lender"
+   },
+   "location": {
+    "display_name": "US"
+   },
+   "redirect_url": "https://www.adzuna.com/land/ad/4900000003",
+   "created": "2026-10-11T00:00:00Z",
+   "description": "Remote credit analyst."
+  }
+ ]
+}

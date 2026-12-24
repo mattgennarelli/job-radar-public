@@ -1,0 +1,40 @@
+{
+  "hard": {
+    "locations": [{ "city": "Dallas", "state": "TX" }, { "city": "Austin", "state": "TX" }, { "city": "Albuquerque", "state": "NM" }],
+    "location_mode": "local_only",
+    "workplace_allowed": ["onsite", "hybrid", "remote"],
+    "employment_types": ["full_time"],
+    "seniority_excluded": ["intern"],
+    "pay_floor": 52000,
+    "max_yoe_required": 4,
+    "yoe_gap_cut": 2,
+    "levels_requested": ["analyst", "associate", "senior_associate"]
+  },
+  "rank": {
+    "seniority_weights": { "md_partner": 0.7, "director": 0.7 },
+    "pay_target": { "min": 60000, "max": 75000 },
+    "pay_weights": { "in_target": 1.0, "not_stated": 0.97, "below_target": 0.85 },
+    "start_windows": [
+      { "label": "spring 2027", "from": "2027-02-01", "to": "2027-05-31", "weight": 1.0 },
+      { "label": "autumn 2027", "from": "2027-09-01", "to": "2027-11-30", "weight": 0.7 }
+    ],
+    "missing_required_penalty": 0.8,
+    "missing_required_floor": 0.4
+  },
+  "categories": [
+    { "name": "Supply Chain Planning", "description": "Test category for planning jobs.", "function_tags": ["supply_chain", "demand_planning", "inventory_planning"] },
+    { "name": "Procurement & Sourcing", "description": "Test category for buying jobs.", "function_tags": ["procurement", "strategic_sourcing"] },
+    { "name": "Operations Consulting", "description": "Test category for advisory jobs.", "function_tags": ["operations_consulting"] },
+    { "name": "Warehouse Operations", "description": "Test category that is switched off.", "function_tags": ["warehouse_operations"], "enabled": false },
+    { "name": "Fleet Scheduling", "description": "Second switched-off test category.", "function_tags": ["fleet_scheduling"], "enabled": false }
+  ],
+  "category_mode": { "type": "mix", "shares": { "Supply Chain Planning": 0.5, "Procurement & Sourcing": 0.35, "Operations Consulting": 0.15 } },
+  "output": {
+    "daily_max": 10,
+    "deliver_at": "07:00",
+    "timezone": "America/Chicago",
+    "channels": ["email", "dashboard", "sheet_export"],
+    "include_search_summary": true,
+    "verify_cap": 100
+  }
+}

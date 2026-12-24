@@ -1,0 +1,12 @@
+# Consulting / Big 4 feeds with a working public Workday CXS API (live call returned jobs, 2026-11-08).
+# Unresolved with current connectors: BCG/BCG X (Phenom), EY (SuccessFactors), Deloitte, KPMG, McKinsey/QuantumBlack (no public JSON ATS found).
+default_tags: [consulting]
+
+workday:
+  - {name: Accenture,             host: accenture.wd103.myworkdayjobs.com, tenant: accenture, site: AccentureCareers, split_facet: locationCountry, sub_split_facet: jobFamilyGroup, split_include_regex: "^(United States of America|Canada|United Kingdom)$", verified: true, blocked: true}   # ~40k global; split by country (US 881, CA 145, UK 348), each under the 2,000 cap
+
+phenom:
+  - {name: BCG (incl. BCG X), host: careers.bcg.com, slug: bcg, locale: global/en, verified: true}   # 939 jobs, live call 2026-11-08; BCG X postings are on the same site
+
+successfactors:
+  - {name: EY, host: careers.ey.com, path: ey, slug: ey, countries: [US, CA, GB], verified: true}   # US 764 / CA 415 / GB 364 (global 8,826: scoped to these countries)

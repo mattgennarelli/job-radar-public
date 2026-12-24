@@ -1,0 +1,40 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/northfield/jobs/7000001",
+   "id": 7000001,
+   "title": "Planning Analyst",
+   "location": {
+    "name": "Boston"
+   },
+   "updated_at": "2026-10-14T12:00:00-04:00",
+   "first_published": "2026-10-10T09:00:00-04:00",
+   "content": "&lt;div&gt;&lt;p&gt;&lt;strong&gt;Northfield Partners&lt;/strong&gt; is a made-up firm used in tests.&lt;/p&gt;&amp;nbsp;&lt;p&gt;The Planning Analyst keeps our planning calendar and reports on it each week.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;2+ years in a similar role&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/northfield/jobs/7000002",
+   "id": 7000002,
+   "title": "Operations Coordinator",
+   "location": {
+    "name": "Denver"
+   },
+   "updated_at": "2026-10-14T12:00:00-04:00",
+   "first_published": "2026-10-10T09:00:00-04:00",
+   "content": "&lt;div&gt;&lt;p&gt;&lt;strong&gt;Northfield Partners&lt;/strong&gt; is a made-up firm used in tests.&lt;/p&gt;&amp;nbsp;&lt;p&gt;The Operations Coordinator keeps our planning calendar and reports on it each week.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;2+ years in a similar role&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/northfield/jobs/7000003",
+   "id": 7000003,
+   "title": "Procurement Associate",
+   "location": {
+    "name": "Austin"
+   },
+   "updated_at": "2026-10-14T12:00:00-04:00",
+   "first_published": "2026-10-10T09:00:00-04:00",
+   "content": "&lt;div&gt;&lt;p&gt;&lt;strong&gt;Northfield Partners&lt;/strong&gt; is a made-up firm used in tests.&lt;/p&gt;&amp;nbsp;&lt;p&gt;The Procurement Associate keeps our planning calendar and reports on it each week.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;2+ years in a similar role&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;"
+  }
+ ],
+ "meta": {
+  "total": 3
+ }
+}

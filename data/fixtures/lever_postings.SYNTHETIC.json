@@ -1,0 +1,26 @@
+[
+ {
+  "__SYNTHETIC__": "hand-built from Lever docs; real board is empty",
+  "id": "11111111-2222-3333-4444-555555555555",
+  "text": "Associate, Private Equity",
+  "categories": {
+   "location": "Chicago, IL",
+   "team": "Investing"
+  },
+  "hostedUrl": "https://jobs.lever.co/example/11111111-2222-3333-4444-555555555555",
+  "createdAt": 1760000000000,
+  "descriptionPlain": "Join the deal team.",
+  "lists": [
+   {
+    "text": "Requirements",
+    "content": "<li>2+ years</li>"
+   }
+  ],
+  "salaryRange": {
+   "min": 120000,
+   "max": 150000,
+   "currency": "USD",
+   "interval": "per-year-salary"
+  }
+ }
+]

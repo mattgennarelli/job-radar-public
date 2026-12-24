@@ -1,0 +1,21 @@
+# Invented example users, read by the tests. Real users live in private/seeds/ (gitignored); the setup commands
+# read that folder, or JOB_RADAR_SEEDS_DIR when set. Scheduled jobs read users from the database only.
+users:
+  - key: casey
+    email: casey@example.org
+    status: active
+    timezone: America/New_York
+    plan: free
+    trusted_recipient: false
+    profile: clinic_profile.md
+    criteria: clinic_criteria.json
+    parsed_profile: {summary: "Clinical research coordinator, former medic", yoe_credits: [{reason: Military medic service, years: 2}], yoe_exclude: ["Research Volunteer"]}
+  - key: devon
+    email: devon@example.org
+    status: paused
+    timezone: America/Denver
+    plan: free
+    trusted_recipient: false
+    profile: studio_profile.md
+    criteria: studio_criteria.json
+    parsed_profile: {summary: "Designer for museum publications", yoe_credits: [], yoe_exclude: []}

@@ -1,0 +1,42 @@
+{
+  "hard": {
+    "locations": [{ "city": "Boston", "state": "MA" }, { "city": "Providence", "state": "RI" }],
+    "location_mode": "local_or_remote_anywhere",
+    "workplace_allowed": ["onsite", "hybrid", "remote"],
+    "employment_types": ["full_time", "contract"],
+    "seniority_excluded": ["intern", "vp", "md_partner"],
+    "pay_floor": 55000,
+    "max_yoe_required": 6,
+    "yoe_gap_cut": 3,
+    "title_exclude": ["Travel Nurse", "Home Health Aide"]
+  },
+  "rank": {
+    "seniority_weights": { "senior_ic": 0.9, "manager": 0.7 },
+    "missing_required_penalty": 0.75,
+    "missing_required_floor": 0.3
+  },
+  "categories": [
+    {
+      "name": "Clinical Research",
+      "description": "Running and monitoring clinical trials at hospitals, sponsors and contract research organisations.",
+      "function_tags": ["clinical_research", "clinical_operations", "study_coordination"],
+      "title_exclude": ["\\b(recruiter|sales|account manager)\\b"]
+    },
+    {
+      "name": "Regulatory Affairs",
+      "description": "Submissions, ethics-board paperwork and compliance for drugs and medical devices.",
+      "function_tags": ["regulatory_affairs", "quality_assurance"]
+    }
+  ],
+  "category_mode": { "type": "weight", "weights": { "Clinical Research": 3, "Regulatory Affairs": 1 } },
+  "output": {
+    "daily_max": 6,
+    "deliver_at": "08:30",
+    "timezone": "America/New_York",
+    "channels": ["email", "dashboard"],
+    "include_search_summary": false,
+    "verify_cap": 60,
+    "max_per_company": 3,
+    "still_open_max": 5
+  }
+}

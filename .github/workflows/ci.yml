@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Secret scan (tracked files)
+        run: node scripts/secret-scan.mjs
+      - run: pnpm install --frozen-lockfile
+      - name: Core tests (output scanned for secrets)
+        run: pnpm --filter @job-radar/core test 2>&1 | tee test.log
+      - name: Secret scan (test output)
+        run: node scripts/secret-scan.mjs --stdin < test.log
+      - run: pnpm -r typecheck
+      - name: Web tests (the ones that need a local Supabase are skipped here)
+        run: pnpm --filter @job-radar/web test
+      - name: No secret or service role key reaches the browser
+        run: node apps/web/scripts/check-bundle.mjs
+      # worker DB tests need Postgres 17 + pgvector; run locally (pnpm db:test / worker tests)

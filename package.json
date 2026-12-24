@@ -1,0 +1,13 @@
+{
+  "name": "job-radar",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "db:test": "bash supabase/tests/run.sh",
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
+  }
+}

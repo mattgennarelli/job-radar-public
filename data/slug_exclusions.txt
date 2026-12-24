@@ -1,0 +1,5 @@
+# slug  reason  (wrong-company collisions found by hand; the probe generator skips these)
+coactive  board is Co-Active Training Institute, not Coactive AI
+figure  board is Figure Lending (fintech), candidate list means Figure AI (robotics)
+axiom  board is Axiom Law (legal services), not the AI/math startup
+fathom  board is Fathom medical coding, not Fathom.video

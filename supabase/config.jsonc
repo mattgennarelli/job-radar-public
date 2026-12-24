@@ -1,0 +1,45 @@
+// LOCAL development stack only (`supabase start`). Hosted settings are set in the Supabase dashboard (see the go-live checklist).
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "job-radar",
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["public"],
+    "extra_search_path": ["public", "extensions"],
+    "max_rows": 1000,
+    // hosted has "auto-expose new tables" off: nothing is reachable without an explicit GRANT
+    "auto_expose_new_tables": false
+  },
+  "db": { "port": 54322, "shadow_port": 54320, "major_version": 17, "seed": { "enabled": false } },
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+  // local mail catcher: nothing leaves this machine
+  "local_smtp": { "enabled": true, "port": 54324 },
+  "storage": { "enabled": true, "file_size_limit": "5MiB" },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:3000",
+    "additional_redirect_urls": ["http://localhost:3000/**"],
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    // invite-only: sign-up is allowed only as far as the hook below lets it (an unused invite for that address)
+    "enable_signup": true,
+    "hook": { "before_user_created": { "enabled": true, "uri": "pg-functions://postgres/public/hook_before_user_created" } },
+    "enable_anonymous_sign_ins": false,
+    "rate_limit": { "email_sent": 100 },
+    "email": {
+      "enabled": true,
+      // must stay on (the hosted default): without it a password sign-up gets a session without proving the address
+      "enable_confirmations": true,
+      "max_frequency": "1s",
+      "otp_expiry": 3600,
+      "template": {
+        "magic_link": { "subject": "Your Job Radar sign-in link", "content_path": "./supabase/templates/magic_link.html" },
+        "confirmation": { "subject": "Set up your Job Radar account", "content_path": "./supabase/templates/confirmation.html" }
+      }
+    }
+  }
+}

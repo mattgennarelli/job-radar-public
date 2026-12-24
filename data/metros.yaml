@@ -1,0 +1,99 @@
+# Metro areas: a user's city (in hard.locations or a location weight) also covers these cities. Generic data, applied to every user; nothing user-specific lives here.
+# anchors = the names a user may have written for the main city; states = the state(s) that anchor can carry; cities = the rest of the metro (city + state, matched exactly).
+metros:
+  - name: Chicago
+    anchors: [Chicago]
+    states: [IL]
+    cities: [Oak Brook, Deerfield, Northbrook, Schaumburg, Downers Grove, Evanston, Naperville, Rosemont, Lisle, Oakbrook Terrace, Itasca, Lincolnshire, Lake Forest, Glenview, Skokie, Des Plaines, Arlington Heights, Elk Grove Village, Lombard, Wheaton, Aurora, Hoffman Estates, Oak Park, Elmhurst, Bannockburn, Riverwoods, Vernon Hills, Libertyville, Buffalo Grove, Wheeling, Park Ridge, Westchester, Burr Ridge, Warrenville, Bolingbrook]
+    state: IL
+  - name: New York
+    anchors: [New York, New York City, NYC, Manhattan]
+    states: [NY]
+    cities:
+      - {city: Brooklyn, state: NY}
+      - {city: Queens, state: NY}
+      - {city: Bronx, state: NY}
+      - {city: Staten Island, state: NY}
+      - {city: Long Island City, state: NY}
+      - {city: White Plains, state: NY}
+      - {city: Purchase, state: NY}
+      - {city: Tarrytown, state: NY}
+      - {city: Garden City, state: NY}
+      - {city: Melville, state: NY}
+      - {city: Jersey City, state: NJ}
+      - {city: Hoboken, state: NJ}
+      - {city: Newark, state: NJ}
+      - {city: Weehawken, state: NJ}
+      - {city: Secaucus, state: NJ}
+      - {city: Princeton, state: NJ}
+      - {city: Florham Park, state: NJ}
+      - {city: Short Hills, state: NJ}
+      - {city: Parsippany, state: NJ}
+      - {city: Stamford, state: CT}
+      - {city: Greenwich, state: CT}
+      - {city: Norwalk, state: CT}
+  - name: Los Angeles
+    anchors: [Los Angeles, LA]
+    states: [CA]
+    state: CA
+    cities: [Santa Monica, Culver City, Burbank, Pasadena, Irvine, Glendale, Beverly Hills, Century City, El Segundo, Manhattan Beach, Long Beach, Torrance, Playa Vista, Venice, West Hollywood, Hollywood, Marina del Rey, Newport Beach, Costa Mesa, Santa Ana, Anaheim, Orange, Costa Mesa, Tustin, Laguna Beach, Aliso Viejo, Lake Forest, Mission Viejo, Carlsbad, Calabasas, Woodland Hills, Sherman Oaks, Universal City, Studio City, Van Nuys, Santa Clarita, Thousand Oaks, Westlake Village, Inglewood, Hawthorne]
+  - name: San Francisco Bay Area
+    anchors: [San Francisco, SF]
+    states: [CA]
+    state: CA
+    cities: [Oakland, Berkeley, San Mateo, Redwood City, Palo Alto, Menlo Park, Mountain View, Sunnyvale, Santa Clara, San Jose, Cupertino, South San Francisco, Emeryville, Burlingame, Foster City, Los Altos, Walnut Creek, Fremont, Pleasanton, Milpitas]
+  - name: Boston
+    anchors: [Boston]
+    states: [MA]
+    state: MA
+    cities: [Cambridge, Somerville, Waltham, Burlington, Woburn, Newton, Watertown, Quincy, Needham, Lexington, Wellesley, Framingham, Westborough]
+  - name: Washington DC
+    anchors: [Washington, Washington DC, Washington D.C.]
+    states: [DC]
+    state: DC
+    cities:
+      - {city: Arlington, state: VA}
+      - {city: Alexandria, state: VA}
+      - {city: McLean, state: VA}
+      - {city: Tysons, state: VA}
+      - {city: Reston, state: VA}
+      - {city: Herndon, state: VA}
+      - {city: Bethesda, state: MD}
+      - {city: Rockville, state: MD}
+      - {city: Silver Spring, state: MD}
+      - {city: Chevy Chase, state: MD}
+  - name: Atlanta
+    anchors: [Atlanta]
+    states: [GA]
+    state: GA
+    cities: [Alpharetta, Sandy Springs, Dunwoody, Marietta, Roswell, Duluth, Norcross, Decatur, Smyrna, Peachtree Corners, Kennesaw]
+  - name: Dallas
+    anchors: [Dallas]
+    states: [TX]
+    state: TX
+    cities: [Plano, Irving, Frisco, Addison, Richardson, Fort Worth, Arlington, Las Colinas, Carrollton, Allen, McKinney, Southlake]
+  - name: Houston
+    anchors: [Houston]
+    states: [TX]
+    state: TX
+    cities: [The Woodlands, Sugar Land, Katy, Pasadena, Galleria, Spring]
+  - name: Austin
+    anchors: [Austin]
+    states: [TX]
+    state: TX
+    cities: [Round Rock, Cedar Park, Georgetown, Pflugerville, Lakeway, Bee Cave]
+  - name: Seattle
+    anchors: [Seattle]
+    states: [WA]
+    state: WA
+    cities: [Bellevue, Redmond, Kirkland, Tacoma, Everett, Renton, Bothell]
+  - name: Miami
+    anchors: [Miami]
+    states: [FL]
+    state: FL
+    cities: [Fort Lauderdale, Coral Gables, Boca Raton, Hollywood, Doral, Aventura, Miami Beach]
+  - name: San Diego
+    anchors: [San Diego]
+    states: [CA]
+    state: CA
+    cities: [La Jolla, Carlsbad, Del Mar, Encinitas, Oceanside, Chula Vista, Escondido]

@@ -1,0 +1,27 @@
+{
+  "hard": {
+    "locations": [],
+    "location_mode": "anywhere",
+    "locations_excluded": [{ "city": "Phoenix", "state": "AZ" }, { "state": "NV" }],
+    "workplace_allowed": ["onsite", "hybrid", "remote"],
+    "employment_types": ["full_time"],
+    "seniority_excluded": ["intern"],
+    "pay_floor": null,
+    "max_yoe_required": 5
+  },
+  "rank": {
+    "location_weights": [
+      { "match": { "city": "Austin", "state": "TX" }, "weight": 1 },
+      { "match": { "city": "Washington DC", "state": "DC" }, "weight": 1.1 },
+      { "match": { "remote": true }, "weight": 1 }
+    ],
+    "missing_required_penalty": 0.85,
+    "missing_required_floor": 0.4
+  },
+  "categories": [
+    { "name": "Field Deployment", "description": "Test category for installation jobs.", "function_tags": ["field_engineering"] },
+    { "name": "Parks & Museums", "description": "Test category for public venues.", "function_tags": ["park_operations"] }
+  ],
+  "category_mode": { "type": "weight", "weights": { "Field Deployment": 2, "Parks & Museums": 1 } },
+  "output": { "daily_max": 10, "deliver_at": "07:00", "timezone": "America/Chicago", "channels": ["email"], "include_search_summary": true }
+}

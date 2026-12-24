@@ -1,0 +1,71 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "id": "00000000-aaaa-4000-8000-000000000001",
+   "title": "Implementation Engineer",
+   "employmentType": "FullTime",
+   "location": "Denver",
+   "secondaryLocations": [
+    {
+     "location": "Austin"
+    }
+   ],
+   "publishedAt": "2026-10-01T15:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "Hybrid",
+   "jobUrl": "https://jobs.ashbyhq.com/lanternworks/00000000-aaaa-4000-8000-000000000001",
+   "descriptionPlain": "Implementation Engineer. Lanternworks is a made-up software company used in tests. You will help customers set up our scheduling product, write small integrations, and report what you learn to the product team.",
+   "descriptionHtml": "<p>Implementation Engineer. Lanternworks is a made-up software company used in tests. You will help customers set up our scheduling product, write small integrations, and report what you learn to the product team.</p>",
+   "compensation": {
+    "compensationTierSummary": "$120K – $150K",
+    "scrapeableCompensationSalarySummary": "$120K - $150K"
+   }
+  },
+  {
+   "id": "00000000-aaaa-4000-8000-000000000002",
+   "title": "Support Engineer",
+   "employmentType": "FullTime",
+   "location": "Denver",
+   "secondaryLocations": [
+    {
+     "location": "Austin"
+    }
+   ],
+   "publishedAt": "2026-10-01T15:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "Hybrid",
+   "jobUrl": "https://jobs.ashbyhq.com/lanternworks/00000000-aaaa-4000-8000-000000000002",
+   "descriptionPlain": "Support Engineer. Lanternworks is a made-up software company used in tests. You will help customers set up our scheduling product, write small integrations, and report what you learn to the product team.",
+   "descriptionHtml": "<p>Support Engineer. Lanternworks is a made-up software company used in tests. You will help customers set up our scheduling product, write small integrations, and report what you learn to the product team.</p>",
+   "compensation": {
+    "compensationTierSummary": "$95K – $120K",
+    "scrapeableCompensationSalarySummary": "$95K - $120K"
+   }
+  },
+  {
+   "id": "00000000-aaaa-4000-8000-000000000003",
+   "title": "Product Operations Lead",
+   "employmentType": "FullTime",
+   "location": "Denver",
+   "secondaryLocations": [
+    {
+     "location": "Austin"
+    }
+   ],
+   "publishedAt": "2026-10-01T15:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "Hybrid",
+   "jobUrl": "https://jobs.ashbyhq.com/lanternworks/00000000-aaaa-4000-8000-000000000003",
+   "descriptionPlain": "Product Operations Lead. Lanternworks is a made-up software company used in tests. You will help customers set up our scheduling product, write small integrations, and report what you learn to the product team.",
+   "descriptionHtml": "<p>Product Operations Lead. Lanternworks is a made-up software company used in tests. You will help customers set up our scheduling product, write small integrations, and report what you learn to the product team.</p>",
+   "compensation": {
+    "compensationTierSummary": "$110K – $140K",
+    "scrapeableCompensationSalarySummary": "$110K - $140K"
+   }
+  }
+ ]
+}

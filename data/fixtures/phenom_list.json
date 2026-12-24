@@ -1,0 +1,47 @@
+{
+ "refineSearch": {
+  "status": 200,
+  "hits": 3,
+  "totalHits": 3,
+  "data": {
+   "jobs": [
+    {
+     "jobSeqNo": "HPA1US60001EXTERNAL",
+     "jobId": "60001",
+     "title": "Security Architecture Manager",
+     "type": "Full-Time",
+     "location": "Atlanta, Georgia, United States of America",
+     "multi_location": [
+      "Atlanta, Georgia, United States of America"
+     ],
+     "postedDate": "2026-11-06T00:00:00.000+0000",
+     "descriptionTeaser": "Security Architecture Manager at a fictional advisory firm."
+    },
+    {
+     "jobSeqNo": "HPA1US60002EXTERNAL",
+     "jobId": "60002",
+     "title": "Knowledge Analyst",
+     "type": "Full-Time",
+     "location": "Boston, Massachusetts, United States of America",
+     "multi_location": [
+      "Boston, Massachusetts, United States of America"
+     ],
+     "postedDate": "2026-11-06T00:00:00.000+0000",
+     "descriptionTeaser": "Knowledge Analyst at a fictional advisory firm."
+    },
+    {
+     "jobSeqNo": "HPA1US60003EXTERNAL",
+     "jobId": "60003",
+     "title": "Project Lead",
+     "type": "Full-Time",
+     "location": "Chicago, Illinois, United States of America",
+     "multi_location": [
+      "Chicago, Illinois, United States of America"
+     ],
+     "postedDate": "2026-11-06T00:00:00.000+0000",
+     "descriptionTeaser": "Project Lead at a fictional advisory firm."
+    }
+   ]
+  }
+ }
+}

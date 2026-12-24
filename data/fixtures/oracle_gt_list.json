@@ -1,0 +1,44 @@
+{
+ "items": [
+  {
+   "TotalJobsCount": 165,
+   "requisitionList": [
+    {
+     "Id": "116382",
+     "Title": "Client Onboarding Senior Associate",
+     "PostedDate": "2026-11-25",
+     "PrimaryLocation": "Philadelphia, PA, United States",
+     "ShortDescriptionStr": "",
+     "WorkplaceType": "",
+     "secondaryLocations": [
+      {
+       "Name": "Washington, DC, United States"
+      }
+     ]
+    },
+    {
+     "Id": "116383",
+     "Title": "Client Onboarding Director",
+     "PostedDate": "2026-11-25",
+     "PrimaryLocation": "Columbus, OH, United States",
+     "ShortDescriptionStr": "",
+     "WorkplaceType": "",
+     "secondaryLocations": [
+      {
+       "Name": "Washington, DC, United States"
+      }
+     ]
+    },
+    {
+     "Id": "116405",
+     "Title": "Diligence Manager",
+     "PostedDate": "2026-11-25",
+     "PrimaryLocation": "Atlanta, GA, United States",
+     "ShortDescriptionStr": "",
+     "WorkplaceType": "Hybrid",
+     "secondaryLocations": []
+    }
+   ]
+  }
+ ]
+}

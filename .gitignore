@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+out/
+.env
+.env.*
+!.env.example
+*.log
+
+# real user data and private notes: never commit
+private/
+supabase/.branches/
+supabase/.temp/
+apps/web/AGENTS.md

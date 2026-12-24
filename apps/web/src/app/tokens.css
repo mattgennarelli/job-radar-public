@@ -1,0 +1,28 @@
+/* The one place for fonts, type sizes, spacing and colors. Components use these names only. */
+:root {
+  --font-head: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --text-xs: .8125rem;   /* 13 */
+  --text-s: .875rem;     /* 14 */
+  --text-m: 1rem;        /* 16 */
+  --text-l: 1.25rem;     /* 20: job titles, section titles */
+  --text-xl: 1.75rem;    /* 28: page titles */
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --radius: 8px; --radius-l: 12px; --radius-pill: 999px;
+  --control: 34px;       /* compact control height */
+  --page: 800px;
+
+  --bg: #ffffff; --tint: #f4f2f9; --ink: #211c33; --muted: #5c5670; --line: #e3dfee; --control-line: #857e9c;
+  --accent: #4a2d8f; --on-accent: #ffffff;
+  --met: #22684a; --part: #8a560c; --miss: #a12d26; --unknown: #6f6888;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15121e; --tint: #1f1b2b; --ink: #ece9f5; --muted: #b3adc7; --line: #322d44; --control-line: #7a7297;
+    --accent: #b9a4ff; --on-accent: #1c1236;
+    --met: #6fcf9f; --part: #e3b465; --miss: #ff9b93; --unknown: #9d96b5;
+  }
+}

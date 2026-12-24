@@ -1,0 +1,37 @@
+{
+  "__SYNTHETIC__": "hand-built from Ashby posting-api docs; replace with a real response once a live Ashby slug is verified",
+  "jobs": [
+    {
+      "id": "aaaa1111-0000-0000-0000-000000000001",
+      "title": "Forward Deployed Engineer",
+      "location": "New York, NY",
+      "secondaryLocations": [{ "location": "Remote - US" }],
+      "department": "Engineering", "team": "Deployments",
+      "isListed": true, "isRemote": false, "workplaceType": "Hybrid", "employmentType": "FullTime",
+      "descriptionHtml": "<p>Deploy our agents at customers.</p><ul><li>2+ years experience</li><li>TypeScript</li></ul>",
+      "descriptionPlain": "Deploy our agents at customers.\n- 2+ years experience\n- TypeScript",
+      "publishedAt": "2026-10-10T12:00:00.000+00:00",
+      "jobUrl": "https://jobs.ashbyhq.com/example/aaaa1111-0000-0000-0000-000000000001",
+      "applyUrl": "https://jobs.ashbyhq.com/example/aaaa1111-0000-0000-0000-000000000001/application",
+      "compensation": { "compensationTierSummary": "$140K – $180K", "scrapeableCompensationSalarySummary": "$140K - $180K" }
+    },
+    {
+      "id": "aaaa1111-0000-0000-0000-000000000002",
+      "title": "Unlisted Role",
+      "location": "San Francisco, CA",
+      "isListed": false, "isRemote": false,
+      "descriptionHtml": "<p>hidden</p>",
+      "publishedAt": "2026-10-01T12:00:00.000+00:00",
+      "jobUrl": "https://jobs.ashbyhq.com/example/aaaa1111-0000-0000-0000-000000000002"
+    },
+    {
+      "id": "aaaa1111-0000-0000-0000-000000000003",
+      "title": "Summer Intern",
+      "location": "Remote",
+      "isListed": true, "isRemote": true, "employmentType": "Intern",
+      "descriptionHtml": "<p>Intern.</p>",
+      "publishedAt": "2026-10-02T12:00:00.000+00:00",
+      "jobUrl": "https://jobs.ashbyhq.com/example/aaaa1111-0000-0000-0000-000000000003"
+    }
+  ]
+}

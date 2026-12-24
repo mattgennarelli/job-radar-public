@@ -1,0 +1,73 @@
+# Company display names taken from each employer's own board (audit-names.ts), applied over the yaml names at seed time
+names:
+  greenhouse:gusto: Gusto
+  lever:fly: Fly.io
+  ashby:character: Character.AI
+  ashby:unstructured: Unstructured Technologies
+  ashby:distyl: Distyl AI
+  ashby:tenex: TENEX.AI
+  ashby:temporal: Temporal Technologies
+  ashby:hebbia-ai: Hebbia AI
+  lever:blue: BlueCloud Services
+  ashby:popl: Popl Co
+  ashby:broccoli: Broccoli AI
+  ashby:julius: Julius AI
+  ashby:cambio: Cambio AI
+  ashby:rivet: Rivet Industries
+  ashby:runtrellis: Trellis AI
+  ashby:ultra: Ultra Pouches
+  ashby:domu: Domu AI
+  ashby:harperinsure: Harper
+  ashby:infera: Infera Health
+  ashby:hedge: Hedge Specialty
+  greenhouse:tenableinc: Tenable
+  greenhouse:transcendinc: Transcend
+  greenhouse:couchbaseinc: Couchbase
+  greenhouse:riverai: River AI
+  greenhouse:taketwo: Take-Two Interactive Software
+  lever:palantir: Palantir Technologies
+  lever:world-view-enterprises-inc.: World View
+  lever:sonarsource: Sonar
+  lever:logz: Logz.io
+  lever:hypersonica-prod: Hypersonica
+  lever:kariusdx: Karius
+  ashby:higgsfieldai: Higgsfield
+  ashby:chainalysis-careers: Chainalysis
+  ashby:blackpoint%20cyber: Blackpoint Cyber
+  ashby:usekernel: Kernel
+  ashby:thinkingmachines: Thinking Machines Lab
+  ashby:kaizenlabs: Kaizen
+  ashby:ironcladhq: Ironclad
+  ashby:rainforest-pay: Rainforest
+  ashby:zedfinancial: Zed
+  ashby:the%20zebra: The Zebra
+  ashby:silnahealth.com: Silna Health
+  ashby:bumbleinc: Bumble
+  ashby:montecarlodata: Monte Carlo
+  ashby:causal: Causal Labs
+  ashby:pocket: Pocket (YC W26)
+  ashby:pylon-labs: Pylon
+  ashby:relayfi: Relay
+  ashby:mistral.ai: Mistral
+  ashby:superhuman%20platform%20inc: Superhuman
+  ashby:equip: Equip Health
+  ashby:applied: Applied Intuition
+  ashby:veho-tech-inc: Veho
+  ashby:opal: Opal Security
+  ashby:wordsmith: Wordsmith AI
+  ashby:triumph-arcade: Triumph
+  ashby:hippocratic%20ai: Hippocratic AI
+  ashby:payrails: Payrails GmbH
+  ashby:bolna: Bolna AI
+  ashby:leantech: Lean Technologies
+  ashby:nirvana: Nirvana Insurance
+  ashby:civic%20roundtable: Civic Roundtable
+  ashby:fragmentai: Fragment
+  ashby:valinor: Valinor Enterprises
+  ashby:rox-data-corp: Rox Data
+  ashby:pharmacy1sthealth: Pharmacy First Health
+  ashby:lumaai: Luma
+  ashby:redesign%20health: Redesign Health
+  ashby:relay: Relay Technologies
+  ashby:integral-de: Integral Group
+  ashby:gooddata: GoodData.AI

@@ -1,0 +1,23 @@
+# Operator-level pre-extraction noise: title words nobody wants. A word is ignored (not filtered) if ANY active user's
+# enabled category name/description mentions it, so this never overrides a user's stated interests.
+title_noise:
+  - teller
+  - cashier
+  - barista
+  - janitor
+  - custodian
+  - security officer
+  - security guard
+  - dishwasher
+  - housekeeper
+  - bagger
+  - merchandiser
+  - delivery driver
+  - tour guide
+  - concession
+  - groundskeeper
+  - carpenter
+  - registered nurse
+  - rn
+  - lpn
+  - caregiver

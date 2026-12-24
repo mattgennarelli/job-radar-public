@@ -1,0 +1,64 @@
+# AI-startup ATS slug candidates — the exact two input batches from the Sept 8, 2026 scanner session.
+# The verified output (companies.json, 156 hits) was never saved locally. Re-verify by probing each slug:
+#   Greenhouse: https://boards-api.greenhouse.io/v1/boards/{slug}/jobs       (dict with "jobs")
+#   Ashby:      https://api.ashbyhq.com/posting-api/job-board/{slug}         (dict with "jobs")
+#   Lever:      https://api.lever.co/v0/postings/{slug}?mode=json            (non-empty list)
+# Try in that order; first hit wins. Expect ~156 hits (98 from batch 1, ~58 from batch 2).
+# Watch for wrong-company slug collisions (like "sterling" → Sterling Brands).
+
+# batch 1
+anthropic openai scaleai cohere sierraai decagon harvey abridge cursor
+anysphere perplexityai glean writer runwayml elevenlabs suno synthesia adept
+character mistral together togetherai fireworksai baseten modal replicate
+langchain llamaindex weightsandbiases wandb humanloop braintrustdata galileo
+arize whylabs deepgram assemblyai speechmatics hume inflection imbue magic
+codeium tabnine sourcegraph warp zed replit vercel supabase neon planetscale
+clickhouse pinecone weaviate chroma qdrant milvus zilliz
+ramp brex mercury rutter plaid modern-treasury stripe unit column
+clay apollo attio linear notion airtable retool superhuman
+sardine alloy persona middesk vanta drata secureframe
+hebbia rogo endex basis numeric digits pilot
+tenex distyl unstructured contextual sierra crescendo lorikeet parloa
+observeai cresta gong chorus outreach salesloft
+abnormal snyk semgrep chainguard wiz
+figure skild physicalintelligence covariant ambi
+opendoor flexport zipline nuro waymo cruise applied-intuition
+runwayfinancial vellum humanlayer freeplay langfuse
+mintlify greptile graphite codeant coderabbit
+sierraai-inc dust hyperbound regal bland vapi retellai
+speak duolingo photoroom eleven
+palantir databricks snowflake datadog mongodb cloudflare
+sportradar draftkings fanduel genius-sports statsperform
+
+# batch 2
+perplexity-ai perplexity runway eleven-labs weights-biases wandbai
+fireworks-ai together-ai scale-ai hugging-face huggingface
+sierra-ai adept-ai inflection-ai mistral-ai contextual-ai contextualai
+glean gleanwork gleanai coactive twelvelabs roboflow landing-ai
+instalily crescendoai forethought ada intercom zendesk
+sana lovable bolt stackblitz val-town railway render fly
+temporal airbyte fivetran dbtlabs dbt hex sigmacomputing omni
+census hightouch rudderstack segment amplitude mixpanel posthog
+statsig launchdarkly split optimizely
+anysphere-inc codeiumdev exafunction
+scaleapi surgehq surgeai invisible turingcom turing labelbox
+snorkel datacurve micro1 handshake
+brightwave rogoai hebbiaai finaleai arkifi
+kognitos artisan 11x regie clari
+crusoe lambdalabs lambda coreweave togethercompute
+sierraaiinc decagonai
+liquidai luma pika captions descript opus
+abnormalsecurity socure unit21 hummingbird
+cedar akido commure hippocratic openevidence
+ambience nabla suki heidihealth
+mercorai listenlabs granola circleback fathom
+lindy zapier make relay-app gumloop n8n
+browserbase browserusehq stagehand
+sierraplatform
+axiom baseten-inc
+ashby gem greenhouse-software rippling deel gusto justworks
+alphasense sentieo aiera bloomberg
+sportsradar teamworks hudl statsbomb secondspectrum
+pff opta-sports genius sportsdatabase
+elevenlabsio suno-ai
+notion-so anthropic-pbc

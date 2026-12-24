@@ -1,0 +1,39 @@
+{
+  "hard": {
+    "locations": [],
+    "location_mode": "anywhere",
+    "workplace_allowed": ["remote", "hybrid"],
+    "employment_types": ["full_time", "part_time"],
+    "seniority_excluded": ["director", "vp"],
+    "pay_floor": null,
+    "max_yoe_required": null,
+    "yoe_gap_cut": null
+  },
+  "rank": {
+    "missing_required_penalty": 0.6,
+    "missing_required_floor": 0.2,
+    "max_age_days": 45,
+    "stale_after_days": 30
+  },
+  "categories": [
+    { "name": "Interface Design", "description": "Screens and flows for web and mobile software.", "function_tags": ["ux_design", "product_design"] },
+    { "name": "User Research", "description": "Interviews, usability testing and survey work that informs a design.", "function_tags": ["ux_research"] },
+    { "name": "Accessibility", "description": "Making websites and documents usable with assistive technology.", "function_tags": ["accessibility"] },
+    { "name": "Publication Design", "description": "Books, catalogues and editorial layout.", "function_tags": ["graphic_design", "editorial_design"] },
+    { "name": "Exhibit Design", "description": "Wayfinding and displays for galleries and public buildings.", "function_tags": ["exhibit_design"] },
+    { "name": "Motion Graphics", "description": "Animation for explainers and interfaces.", "function_tags": ["motion_design"], "enabled": false }
+  ],
+  "category_mode": {
+    "type": "mix",
+    "shares": { "Interface Design": 0.3, "User Research": 0.25, "Accessibility": 0.25, "Publication Design": 0.1, "Exhibit Design": 0.1 }
+  },
+  "output": {
+    "daily_max": 4,
+    "deliver_at": "17:15",
+    "timezone": "America/Denver",
+    "channels": ["email"],
+    "include_search_summary": false,
+    "verify_cap": 40,
+    "max_non_us_per_digest": 0
+  }
+}

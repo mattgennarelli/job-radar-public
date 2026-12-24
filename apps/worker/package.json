@@ -1,0 +1,34 @@
+{
+  "name": "@job-radar/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -p .",
+    "seed-sources": "tsx src/cli.ts seed-sources",
+    "ingest": "tsx src/cli.ts ingest",
+    "probe-slugs": "tsx src/probe-slugs.ts",
+    "extract": "tsx src/cli.ts extract",
+    "estimate-extract": "tsx src/cli.ts estimate-extract",
+    "seed-users": "tsx src/cli.ts seed-users",
+    "dry-run": "tsx src/cli.ts dry-run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "@job-radar/core": "workspace:*",
+    "googleapis": "^144",
+    "nodemailer": "^6",
+    "pg": "^8.13.0",
+    "yaml": "^2",
+    "zod": "^3.25"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

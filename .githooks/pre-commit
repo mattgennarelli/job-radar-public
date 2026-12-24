@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Blocks a commit that stages anything credential-shaped. Installed by `pnpm install` (core.hooksPath).
+exec node scripts/secret-scan.mjs --staged
