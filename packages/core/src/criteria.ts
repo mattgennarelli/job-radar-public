@@ -31,6 +31,8 @@ export const Hard = z.object({
   company_block: z.array(z.string()).optional(),
   /** keep AI-training / data-annotation gig work (cut by default) */
   include_ai_training_gigs: z.boolean().optional(),
+  /** Keep foreign-only jobs when location_mode is "anywhere". Set from output.max_non_us_per_digest, not written by hand. */
+  non_us_ok: z.boolean().optional(),
 });
 
 /** Stage-1 scoring (see scoring.ts). Every number is a default the user's criteria can override. */
@@ -70,6 +72,8 @@ export const Rank = z.object({
     .array(z.object({ label: z.string(), from: z.string(), to: z.string(), weight: Weight }))
     .default([]),
   company_boost: z.record(z.string(), Weight).optional(),
+  /** The user's order of preference between categories, as score multipliers. Works with either category_mode. */
+  category_weights: z.record(z.string(), Weight).optional(),
   /**
    * Tiered ranking (default for every user; explicit null = legacy multiplicative score). Primary order is the required-match tier (share of required items met, ✅=1, 🟡=0.5):
    * `cutoffs` descending, e.g. [1, 0.75, 0.5] = A (all), B (>=75%), C (>=50%). Within a tier: a deadline inside `deadline_days` first (soonest first),
@@ -163,7 +167,9 @@ export const CriteriaConfig = z
       const sum = Object.values(c.category_mode.shares).reduce((a, b) => a + b, 0);
       if (Math.abs(sum - 1) > 1e-6) ctx.addIssue({ code: "custom", message: `mix shares sum to ${sum}, expected 1` });
     }
-  });
+  })
+  // someone who allows a number of non-US jobs per email has asked to see them
+  .transform((c) => ((c.output.max_non_us_per_digest ?? 0) > 0 ? { ...c, hard: { ...c.hard, non_us_ok: true } } : c));
 export type CriteriaConfig = z.infer<typeof CriteriaConfig>;
 
 export const enabledCategories = (c: CriteriaConfig) => c.categories.filter((x) => x.enabled);

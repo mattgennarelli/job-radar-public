@@ -1,6 +1,11 @@
 "use client";
+import { unstable_isUnrecognizedActionError as isStaleAction } from "next/navigation";
+import { useEffect } from "react";
+import { Updated } from "@/components/Updated";
 
-export default function Problem({ reset }: { error: Error; reset: () => void }) {
+export default function Problem({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => console.error("page error", error.digest ?? "", error.message), [error]);
+  if (isStaleAction(error)) return <main className="narrow"><Updated /></main>;
   return (
     <main className="narrow">
       <div className="panel" role="alert">

@@ -6,7 +6,7 @@ import { checkArgs } from "../src/args.js";
 import { runDaily } from "../src/daily.js";
 import { deliverDue } from "../src/deliver.js";
 import { runFirstMatches } from "../src/first-matches.js";
-import { createInvite, userCap } from "../src/invite.js";
+import { createInvite, sendInvite, userCap } from "../src/invite.js";
 import type { OutgoingEmail } from "../src/mailer.js";
 import type { Verifier } from "../src/pipeline.js";
 import { startTestDb } from "./pgtest.js";
@@ -143,5 +143,17 @@ describe("onboarding and first matches", () => {
     expect(await runFirstMatches(pool, { verifier, deliver: deliver(), capUsd: 0.06 })).toEqual([]);
     await as(id, "select web_queue_first_matches()");      // never again for someone who has matches
     expect((await pool.query("select count(*)::int n from jobs where user_id=$1", [id])).rows[0].n).toBe(1);
+  });
+});
+
+describe("the invite email", () => {
+  it("goes to the invited address only, with the link and its expiry", async () => {
+    const sent: { to: string; text: string; html: string }[] = [];
+    await sendInvite({ send: async (m) => { sent.push(m); return { id: "m1" }; } }, { from: "Job Radar <r@x.test>", to: " New@Test.example ", link: "https://app.example/join?code=abc", expires: new Date("2027-01-03T17:00:00Z") });
+    expect(sent).toHaveLength(1);
+    expect(sent[0]!.to).toBe("new@test.example");
+    expect(sent[0]!.text).toContain("https://app.example/join?code=abc");
+    expect(sent[0]!.text).toContain("expires on January 3");
+    expect(sent[0]!.html).toContain('href="https://app.example/privacy"');
   });
 });

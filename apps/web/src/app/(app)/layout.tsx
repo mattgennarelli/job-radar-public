@@ -1,4 +1,4 @@
-import { redeemInvite } from "@/lib/account";
+import { redeemInvite, setup } from "@/lib/account";
 import { NavLinks } from "@/components/NavLinks";
 import { requireUser } from "@/lib/supabase";
 import { signOut } from "./actions";
@@ -17,12 +17,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </main>
     );
   }
+  const onboarded = (await setup(db)).criteria;                 // no page links until there are criteria: the steps lead there
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
         <span className="brand">Job Radar</span>
-        <NavLinks />
+        {onboarded ? <NavLinks /> : null}
         <form action={signOut}><button type="submit" className="link" title={`Signed in as ${user.email}`}>Sign out</button></form>
       </header>
       <main id="main" tabIndex={-1}>{children}</main>

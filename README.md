@@ -2,16 +2,16 @@
 
 **A daily job search that reads employers' own career sites, checks every requirement against your resume, and shows its evidence.**
 
-The daily pipeline runs for invited users. **The web app is built but not deployed.**
+The daily pipeline runs for invited users. **The web app is live for invited users.**
 
 ## The app and the email
 
 The screenshots use fictional people and companies.
 
 <p>
-  <img src="docs/screenshots/matches-desktop.png" alt="Match list with one match opened to show the resume lines behind each requirement" height="260">
-  <img src="docs/screenshots/matches-mobile.png" alt="The match list on a phone" height="260">
-  <img src="docs/screenshots/digest-email.png" alt="The daily email digest" height="260">
+  <img src="apps/web/public/screenshots/matches-desktop.png" alt="Match list with one match opened to show the resume lines behind each requirement" height="260">
+  <img src="apps/web/public/screenshots/matches-mobile.png" alt="The match list on a phone" height="260">
+  <img src="apps/web/public/screenshots/digest-email.png" alt="The daily email digest" height="260">
 </p>
 
 ```mermaid
@@ -42,7 +42,6 @@ Also: an egress guard that stops non-essential database work near the free-tier 
 
 ## Limitations
 
-- The web app is not deployed.
 - Grades are model judgments. There is no labeled accuracy evaluation in this repository.
 - CI runs the core and web tests, typecheck and a bundle check. The database and worker tests need Postgres 17, and the two-user isolation tests need a local Supabase; those are run by hand and skipped in CI.
 - Built for a small invited group: sign-up stops at 10 users unless the operator raises the cap.

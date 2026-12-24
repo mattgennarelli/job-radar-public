@@ -9,6 +9,8 @@ export { listWorkdaySite, listWorkdaySplit } from "./fetchers/workday.js";
 export { listOracleSite, oracleListUrl, oracleDetailUrl, oracleJobUrl } from "./fetchers/oracle.js";
 export * from "./extract.js";
 export * from "./filters.js";
+export { titlePattern, phrasePatterns, containsPhrase } from "./phrases.js";
+export * from "./countries.js";
 export * from "./rank.js";
 export * from "./select.js";
 export * from "./verify.js";

@@ -10,6 +10,12 @@ const loc = (city: string, state: string) => ({ city, state, country: "US" });
 const facts: any = { seniority: "analyst", employment_type: "full_time", yoe_min: null, yoe_max: null, locations: [], workplace: "onsite", remote_scope: null, pay_min: null, pay_max: null, pay_period: null, requirements: [], function_tags: [], deadline: null, start_date: null };
 
 describe("metro areas", () => {
+  it("New York means the city and its metro, not the whole state", () => {
+    const cities = metroCities("New York", undefined, metros).map((c) => c.city);
+    expect(cities).toContain("Brooklyn");
+    for (const upstate of ["Riverton", "Buffalo", "Albany"]) expect(cities).not.toContain(upstate);
+  });
+
   it("Dallas covers its suburbs; the posting filter keeps a Plano job for a Dallas user", () => {
     const base = CriteriaConfig.parse(local), wide = expandMetros(base, metros);
     const p = { title: "Planning Associate", company: "Acme", facts: { ...facts, locations: [loc("Plano", "TX")] } };

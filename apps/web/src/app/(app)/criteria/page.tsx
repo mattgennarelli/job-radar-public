@@ -1,7 +1,7 @@
 import { CriteriaEditor } from "@/components/CriteriaEditor";
 import { Steps } from "@/components/Steps";
 import { setup } from "@/lib/account";
-import { EMPTY_CONFIG, toForm } from "@/lib/criteria-form";
+import { EMPTY_CONFIG, otherSettings, toForm } from "@/lib/criteria-form";
 import { requireUser } from "@/lib/supabase";
 
 export default async function Criteria() {
@@ -14,7 +14,7 @@ export default async function Criteria() {
       {has.profile && has.criteria ? null : <Steps current={2} />}
       <h1>{data ? "Criteria" : "What are you looking for?"}</h1>
       <p className="muted">{data ? "Which jobs get matched to you." : "Add at least one kind of work. Places, pay and levels start open; narrow them if you like. You can change all of it later."}</p>
-      <CriteriaEditor version={data?.version ?? 0} start={toForm((data?.config ?? EMPTY_CONFIG) as Record<string, unknown>)} />
+      <CriteriaEditor version={data?.version ?? 0} start={toForm((data?.config ?? EMPTY_CONFIG) as Record<string, unknown>)} others={otherSettings((data?.config ?? EMPTY_CONFIG) as Record<string, unknown>)} />
     </>
   );
 }

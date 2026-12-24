@@ -1,3 +1,5 @@
+import { countryCode } from "./countries.js";
+import { containsPhrase } from "./phrases.js";
 import type { CriteriaConfig } from "./criteria.js";
 import type { Location, PostingFacts } from "./facts.js";
 
@@ -34,6 +36,34 @@ const anyMatch = (locs: Location[], gs: Geo[]) => locs.some((l) => gs.some((g) =
 
 const US_STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
 export const isUsLocation = (l: Location) => (l.country ? /^(us|usa|united states( of america)?)$/i.test(l.country.trim()) : !!l.state && US_STATES.has(l.state.trim().toUpperCase()));
+
+const US_STATE_NAMES = /^(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|district of columbia)$/i;
+const isUsState = (s: string) => US_STATES.has(s.trim().toUpperCase()) || US_STATE_NAMES.test(s.trim());
+
+/** The country a posting's place is in, or null when it names none. A stated US state counts as the US. */
+function postingCountry(l: Location): string | null {
+  if (l.country) return countryCode(l.country);
+  return l.state && isUsState(l.state) ? "US" : null;
+}
+
+/** The countries a user's places name (a country written as the place, or given with it), US left out. "Georgia" is the state. */
+export function placeCountries(places: Geo[]): Set<string> {
+  const out = new Set<string>();
+  for (const g of places) {
+    const named = [g.country, g.city, g.state].find((x) => x && (x === g.country || (!isUsState(x) && x.trim().length > 2) || /^uk$/i.test(x.trim())));
+    const code = countryCode(named);
+    if (code && code !== "US") out.add(code);
+  }
+  return out;
+}
+
+/** Every place that names a country is outside the US and outside the countries in the user's places. */
+export function onlyElsewhere(locations: Location[], places: Geo[]): boolean {
+  const named = locations.map(postingCountry).filter((c): c is string => !!c);
+  if (!named.length) return false;
+  const home = placeCountries(places).add("US");
+  return named.every((c) => !home.has(c));
+}
 
 /** Currency of the stated pay: the posting's own code, else USD for a posting located in the US (rows extracted before pay_currency existed), else unknown. */
 export function payCurrency(f: Pick<PostingFacts, "pay_currency" | "locations">): string | null {
@@ -158,8 +188,8 @@ export function applyHardFilters(hard: Hard, p: { title: string; company: string
   const flags: string[] = [];
 
 
-  if (hard.company_block?.some((c) => p.company.toLowerCase().includes(c.toLowerCase()))) return { pass: false, reason: "company_blocked" };
-  if (hard.title_exclude?.some((t) => p.title.toLowerCase().includes(t.toLowerCase()))) return { pass: false, reason: "title_excluded" };
+  if (containsPhrase(p.company, hard.company_block)) return { pass: false, reason: "company_blocked" };
+  if (containsPhrase(p.title, hard.title_exclude)) return { pass: false, reason: "title_excluded" };
   if (TEMP_OR_AGENCY_TITLE.test(p.title) || STAFFING_AGENCY.test(p.company) || p.agencyText) return { pass: false, reason: "temp_or_agency" };
   if (!hard.include_ai_training_gigs && (p.aiGig || AI_GIG_COMPANY.test(p.company) || AI_GIG_TITLE.test(p.title))) return { pass: false, reason: "ai_training_gig" };
   if (f.employment_type !== "unknown" && !hard.employment_types.includes(f.employment_type as never)) return { pass: false, reason: "employment_type" };
@@ -176,8 +206,11 @@ export function applyHardFilters(hard: Hard, p: { title: string; company: string
     else flags.push("location_unknown");
   } else if (hard.location_mode === "local_or_remote_anywhere") {
     const local = locs.length > 0 && anyMatch(locs, hard.locations);
-    const remoteOk = f.workplace === "remote" && (f.remote_scope === "anywhere" || f.remote_scope === "country");
+    // "remote, one country" counts only when that country is the user's: the US, one in their places, or none named
+    const remoteOk = f.workplace === "remote" && (f.remote_scope === "anywhere" || (f.remote_scope === "country" && !onlyElsewhere(locs, hard.locations)));
     if (locs.length && !local && !remoteOk) return { pass: false, reason: "location" };
+  } else if (!hard.non_us_ok && !(f.workplace === "remote" && f.remote_scope === "anywhere") && onlyElsewhere(locs, hard.locations)) {
+    return { pass: false, reason: "location" };          // "anywhere" means anywhere in the user's own countries
   }
   if (hard.locations_excluded?.length && locs.length && locs.every((l) => hard.locations_excluded!.some((g) => geoMatches(l, g))))
     return { pass: false, reason: "location_excluded" };

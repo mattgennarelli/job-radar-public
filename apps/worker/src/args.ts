@@ -1,5 +1,5 @@
 /** CLI argument check: `cmd --flag --opt=value ...` only. Anything else (a bare word, `-x`, `--opt value`, `--opt=`, an unknown name, a value on a boolean flag) is rejected before any work starts. */
-export const CLI_FLAGS = new Set(["apply", "batch", "category-only", "confirm", "confirm-large", "derive-tags", "dry-run", "force", "force-egress", "full-sweep", "include-paused", "no-backfill", "no-prefilter", "only-with-pay", "print", "seed-rules", "supabase-auth", "sync", "trace", "undelivered", "write"]);
+export const CLI_FLAGS = new Set(["apply", "batch", "category-only", "confirm", "confirm-large", "derive-tags", "dry-run", "force", "force-egress", "full-sweep", "include-paused", "no-backfill", "no-email", "no-prefilter", "only-with-pay", "print", "seed-rules", "supabase-auth", "sync", "trace", "undelivered", "write"]);
 export const CLI_OPTS = new Set(["backfill-max-cost", "cap-usd-per-day", "category", "concurrency", "criteria", "days", "limit", "max-cost", "message", "now", "old-sig", "old-version", "only", "place", "resume", "resume-batch", "since-hours", "source", "sources", "subject", "thresholds", "url", "user", "verify-cap", "what-if-enable"]);
 
 /** The commands that implement --dry-run: no model calls, nothing written to the database or a Sheet. Any other command rejects the flag, so it can never be silently ignored. */

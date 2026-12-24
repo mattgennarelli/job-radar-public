@@ -44,8 +44,8 @@ select pg_temp.expect_set('security definer functions callable by visitors',
   (select coalesce(array_agg(r || ':' || p.proname), '{}')
      from pg_proc p join pg_namespace n on n.oid = p.pronamespace, unnest(array['anon', 'authenticated']) r
     where n.nspname = 'public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and has_function_privilege(r, p.oid, 'EXECUTE')),
-  array['authenticated:web_take_parse', 'authenticated:web_quota_left', 'authenticated:web_save_profile', 'authenticated:web_save_criteria',
-        'authenticated:web_record_spend', 'authenticated:web_tag_vocabulary', 'authenticated:web_profile_rechecks',
+  array['authenticated:web_take_assist', 'authenticated:web_take_parse', 'authenticated:web_quota_left', 'authenticated:web_save_profile', 'authenticated:web_save_criteria',
+        'authenticated:web_record_spend', 'authenticated:web_tag_vocabulary', 'authenticated:web_profile_rechecks', 'authenticated:web_search_rows',
         'authenticated:web_redeem_invite', 'authenticated:web_queue_first_matches', 'authenticated:web_first_matches_status',
         -- the one thing a signed-out visitor can call: it answers only to a 24-byte invite code
         'anon:web_invite_check', 'authenticated:web_invite_check']);

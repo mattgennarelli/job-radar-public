@@ -99,7 +99,7 @@ export function rankScore(crit: Pick<CriteriaConfig, "rank" | "category_mode"> &
   const dlRank = dl != null && dl >= 0 && dl <= t.deadline_days ? t.deadline_days + 1 - dl : 0;
   const age = postedInfo(i.posted, i.anchor).ageDays;
   const rec = age == null ? 1 : age <= t.boost_days ? 2 : age >= t.penalty_days ? 0 : 1;
-  const catW = crit.category_mode.type === "weight" ? (crit.category_mode.weights[i.category] ?? 1) : 1;
+  const catW = crit.rank.category_weights?.[i.category] ?? (crit.category_mode.type === "weight" ? (crit.category_mode.weights[i.category] ?? 1) : 1);
   const pref = Math.min(300, Math.round(m.seniority * m.location * m.company * m.pay * m.start * catW * levelMultiplier(i.candidateYoe, i.facts, i.title) * 100));
   return { score: tierN * 1e8 + dlRank * 1e6 + rec * 1e5 + pref * 100 + Math.round(Math.max(0, Math.min(100, i.fit))), tier, share };
 }

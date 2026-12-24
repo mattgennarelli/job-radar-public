@@ -9,8 +9,8 @@ describe("day headings", () => {
     expect(dayKey("2026-12-24T03:00:00Z", "not/a-zone")).toBe("2026-12-24");
   });
   it("names today, yesterday and older days", () => {
-    expect([dayLabel("2026-12-24", "2026-12-24"), dayLabel("2026-12-23", "2026-12-24"), dayLabel("2026-12-22", "2026-12-24")]).toEqual(["Sent today", "Sent yesterday", "Sent Tuesday, December 22"]);
-    expect(dayLabel("2025-12-31", "2026-01-05")).toBe("Sent Wednesday, December 31, 2025");
+    expect([dayLabel("2026-12-24", "2026-12-24"), dayLabel("2026-12-23", "2026-12-24"), dayLabel("2026-12-22", "2026-12-24")]).toEqual(["Found today", "Found yesterday", "Found Tuesday, December 22"]);
+    expect(dayLabel("2025-12-31", "2026-01-05")).toBe("Found Wednesday, December 31, 2025");
   });
   it("says what isn't met", () => {
     const f = { met: 1, partial: 1, not_met: 0, unclear: 1 };

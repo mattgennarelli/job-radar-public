@@ -166,3 +166,10 @@ describe("daily backlog carry-over, burst alert, backup-cron check", () => {
     expect(await dailyAlreadyCompleted(pool)).toBe(true);
   });
 });
+
+describe("mail settings passed by a workflow", () => {
+  it("an unset repository variable arrives as an empty string and still gets the default sender", async () => {
+    expect(mailerFromEnv({ SMTP_USER: "r@x.test", SMTP_APP_PASSWORD: "p", MAIL_FROM: "" }).from).toBe("Job Radar <r@x.test>");
+    expect(mailerFromEnv({ MAIL_PROVIDER: "resend", MAIL_FROM: "" }).from).toBe("Job Radar <radar@localhost>");
+  });
+});

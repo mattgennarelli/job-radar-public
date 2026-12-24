@@ -165,7 +165,7 @@ describe.skipIf(!stack)("row-level security through the API", () => {
     const llm = async () => JSON.stringify({ tags: [broad.tag, narrow.tag] });
     const form = { ...toForm(config), categories: [...toForm(config).categories, { name: "New work", description: "Specific work", enabled: true }] };
     const first = await saveCriteria(b, ids.tb!, form, { version, confirmed: false, llm });
-    expect(first.review).toEqual([{ name: "New work", description: "Specific work", tags: [{ tag: narrow.tag, n: narrow.n }] }]);
+    expect(first.review).toEqual([{ name: "New work", description: "Specific work", tags: [{ tag: narrow.tag, n: narrow.n }], titles: [], open: narrow.n }]);
     expect((await criteriaOf(ids.tb!)).version).toBe(version);
     const broadOnly = await saveCriteria(b, ids.tb!, form, { version, confirmed: false, llm: async () => JSON.stringify({ tags: [broad.tag] }) });
     expect(broadOnly.error).toMatch(/specific search tag/);

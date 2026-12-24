@@ -130,8 +130,8 @@ export const MAX_FAILED_SOURCE_SHARE = 0.1;
 /**
  * Source health after ingest:
  *  - any enabled source not refreshed (no successful ingest) for 48h+ -> ONE alert email per ET day listing them;
- *  - the run is not-ok when more than 10% of sources failed, or any failed source has postings an active user can still be shown;
- *    sources already stale (known blocked, covered by the daily stale alert) don't count against the run.
+ *  - the run is not-ok only when more than 10% of sources failed; fewer get ONE alert email per ET day (naming any with jobs
+ *    a user can still be shown) and the run stays ok. Sources already stale (covered by the stale alert) don't count.
  */
 export async function sourceHealth(pool: pg.Pool, report: DailyReport, alert: Alerter, stats: IngestStats[]): Promise<{ stale: string[]; failed: string[]; failedWithMatches: string[] }> {
   const stale = (await pool.query<{ name: string; last_ok_at: Date | null; last_error: string | null }>(
@@ -148,8 +148,10 @@ export async function sourceHealth(pool: pg.Pool, report: DailyReport, alert: Al
     `select distinct s.name from sources s join postings p on p.source_id = s.id join matches m on m.posting_id = p.id join users u on u.id = m.user_id
       where s.name = any($1) and u.status = 'active' and p.closed_at is null and m.status in ('new','interested') and m.dismissed_at is null order by 1`, [fresh])).rows.map((r) => r.name) : [];
   const share = stats.length ? fresh.length / stats.length : 0;
-  if (share > MAX_FAILED_SOURCE_SHARE || failedWithMatches.length)
-    report.failures.push({ stage: "ingest-sources", error: `${fresh.length} of ${stats.length} sources failed (${(share * 100).toFixed(1)}%)${failedWithMatches.length ? `; with active matches: ${failedWithMatches.join(", ")}` : ""}` });
+  const summary = `${fresh.length} of ${stats.length} sources failed (${(share * 100).toFixed(1)}%)${failedWithMatches.length ? `; with active matches: ${failedWithMatches.join(", ")}` : ""}`;
+  if (share > MAX_FAILED_SOURCE_SHARE) report.failures.push({ stage: "ingest-sources", error: summary });
+  else if (fresh.length) await alertOnce(pool, alert, "source-failures", `${fresh.length} source(s) failed; the run continued`,
+    [summary, ...stats.filter((x) => fresh.includes(x.source)).map((x) => `${x.source}: ${(x.error ?? "failed").slice(0, 200)}`)].join("\n"));
   return { stale: stale.map((x) => x.name), failed, failedWithMatches };
 }
 

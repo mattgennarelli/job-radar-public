@@ -201,9 +201,9 @@ try {
       const api = await googleSheetsApi(process.env.GOOGLE_SERVICE_ACCOUNT_JSON ?? (() => { throw new Error("GOOGLE_SERVICE_ACCOUNT_JSON is not set"); })());
       const { JOBS_SPEC, DETAILS_SPEC } = await import("./sheet.js");
       await api.ensureTab(staged.sheetId, JOBS_SPEC); await api.ensureTab(staged.sheetId, DETAILS_SPEC);
-      const alert = makeAlerter(live, { to: process.env.ALERT_TO ?? process.env.SMTP_USER, from });
+      const alert = makeAlerter(live, { to: process.env.ALERT_TO || process.env.SMTP_USER, from });
       const { deliverUser } = await import("./deliver.js");
-      const res = await deliverUser(pool, id, { mailer: live, alert, now: new Date(), from, unsubBase: process.env.UNSUBSCRIBE_BASE_URL || null, unsubSecret: process.env.UNSUBSCRIBE_SECRET, unsubMailto: process.env.ALERT_TO ?? process.env.SMTP_USER, contactName: process.env.OPERATOR_NAME, sheet: makeSheetSync(api, (cfg) => preferredGeos(parseCriteria(cfg))), ignoreClock: true });
+      const res = await deliverUser(pool, id, { mailer: live, alert, now: new Date(), from, unsubBase: process.env.UNSUBSCRIBE_BASE_URL || null, unsubSecret: process.env.UNSUBSCRIBE_SECRET, unsubMailto: process.env.ALERT_TO || process.env.SMTP_USER, contactName: process.env.OPERATOR_NAME, sheet: makeSheetSync(api, (cfg) => preferredGeos(parseCriteria(cfg))), ignoreClock: true });
       console.log("first digest:", JSON.stringify(res));
     }
   } else if (cmd === "coverage-check") {
@@ -347,7 +347,7 @@ try {
   } else if (cmd === "daily" || cmd === "deliver" || cmd === "alert-test") {
     const need = (k: string) => { const v = process.env[k]; if (!v) throw new Error(`${k} is not set`); return v; };
     const { mailer: live, provider, from } = mailerFromEnv(process.env);          // MAIL_PROVIDER=smtp (Gmail, default) | resend
-    const alert = makeAlerter(dry ? null : live, { to: process.env.ALERT_TO ?? process.env.SMTP_USER, from });
+    const alert = makeAlerter(dry ? null : live, { to: process.env.ALERT_TO || process.env.SMTP_USER, from });
     const only = opt("only")?.split(",");
     if (cmd === "alert-test") { await alert(opt("subject") ?? "alert test", opt("message") ?? "this is a test alert"); }
     else if (cmd === "daily") {
@@ -366,7 +366,7 @@ try {
       const sheet = !dry && process.env.GOOGLE_SERVICE_ACCOUNT_JSON ? makeSheetSync(await googleSheetsApi(process.env.GOOGLE_SERVICE_ACCOUNT_JSON), (cfg) => preferredGeos(parseCriteria(cfg))) : null;
       const deps: import("./deliver.js").DeliverDeps = {
         mailer: dry ? fileMailer(new URL("out/deliver/", root).pathname) : (live ?? (() => { throw new Error(provider === "resend" ? "RESEND_API_KEY is not set" : "SMTP_USER / SMTP_APP_PASSWORD are not set"); })()), alert, now: opt("now") ? new Date(opt("now")!) : new Date(), only,
-        from, unsubBase: dry ? "https://example.invalid/unsubscribe" : process.env.UNSUBSCRIBE_BASE_URL || null, unsubSecret: dry ? "dry-run" : process.env.UNSUBSCRIBE_SECRET, unsubMailto: process.env.ALERT_TO ?? process.env.SMTP_USER,
+        from, unsubBase: dry ? "https://example.invalid/unsubscribe" : process.env.UNSUBSCRIBE_BASE_URL || null, unsubSecret: dry ? "dry-run" : process.env.UNSUBSCRIBE_SECRET, unsubMailto: process.env.ALERT_TO || process.env.SMTP_USER,
         contactName: process.env.OPERATOR_NAME, sheet,
         redirect: process.env.DELIVERY_REDIRECT ? Object.fromEntries(process.env.DELIVERY_REDIRECT.split(",").map((p) => p.split("=") as [string, string])) : undefined,
       };
@@ -387,10 +387,16 @@ try {
   } else if (cmd === "create-invite") {
     const email = args[1]?.includes("@") ? args[1] : undefined;
     const url = opt("url") ?? process.env.WEB_URL;
-    if (!email || !url) throw new Error("usage: create-invite <email> --url=https://your-site   (or set WEB_URL)");
-    const { createInvite, INVITE_DAYS } = await import("./invite.js");
+    if (!email || !url) throw new Error("usage: create-invite <email> --url=https://your-site [--no-email]   (or set WEB_URL)");
+    const { createInvite, sendInvite, INVITE_DAYS } = await import("./invite.js");
     const r = await createInvite(pool, email, url);
-    console.log(`Invite for ${email}: single use, expires in ${INVITE_DAYS} days (${r.expires.toISOString()}). ${r.users} of ${r.max} places taken.\nSend them this link yourself; nothing was emailed:\n${r.link}`);
+    console.log(`Invite for ${email}: single use, expires in ${INVITE_DAYS} days (${r.expires.toISOString()}). ${r.users} of ${r.max} places taken.`);
+    const { mailer, from } = mailerFromEnv(process.env);
+    if (flag("no-email") || !mailer) console.log(`Nothing was emailed${flag("no-email") ? "" : " (mail is not configured)"}. Send them this link yourself:\n${r.link}`);
+    else {
+      try { const { id } = await sendInvite(mailer, { from, to: email, link: r.link, expires: r.expires }); console.log(`Emailed to ${email} (message id ${id}).`); }
+      catch (e) { console.error(`The email failed: ${(e as Error).message}\nSend them this link yourself:\n${r.link}`); process.exitCode = 1; }
+    }
   } else if (cmd === "user-cap") {
     const { userCap } = await import("./invite.js");
     console.log(await userCap(pool, opt("limit") ? Number(opt("limit")) : undefined));
@@ -401,7 +407,7 @@ try {
     if (!live) throw new Error("mail is not configured");
     const results = await runFirstMatches(pool, {
       verifier: anthropicVerifier(), capUsd: opt("max-cost") ? Number(opt("max-cost")) : process.env.FIRST_MATCH_CAP_USD ? Number(process.env.FIRST_MATCH_CAP_USD) : undefined,
-      deliver: { mailer: live, alert: makeAlerter(live, { to: process.env.ALERT_TO ?? process.env.SMTP_USER, from }), now: new Date(), from, unsubBase: process.env.UNSUBSCRIBE_BASE_URL || null, unsubSecret: process.env.UNSUBSCRIBE_SECRET, unsubMailto: process.env.ALERT_TO ?? process.env.SMTP_USER, contactName: process.env.OPERATOR_NAME, sheet: null },
+      deliver: { mailer: live, alert: makeAlerter(live, { to: process.env.ALERT_TO || process.env.SMTP_USER, from }), now: new Date(), from, unsubBase: process.env.UNSUBSCRIBE_BASE_URL || null, unsubSecret: process.env.UNSUBSCRIBE_SECRET, unsubMailto: process.env.ALERT_TO || process.env.SMTP_USER, contactName: process.env.OPERATOR_NAME, sheet: null },
     });
     console.log(results.map(({ email: _email, ...r }) => r));       // no addresses in logs
     if (results.some((r) => !r.ok)) process.exitCode = 1;
@@ -434,7 +440,7 @@ try {
 } finally {
   if (cmd && egress.total > 0 && cmd !== "alert-test") {
     const { mailer: m, from: f } = mailerFromEnv(process.env);
-    if (!dry) await recordEgress(pool, cmd === "daily" || cmd === "deliver" ? cmd : `tool:${cmd}`, m ? makeAlerter(m, { to: process.env.ALERT_TO ?? process.env.SMTP_USER, from: f }) : null)
+    if (!dry) await recordEgress(pool, cmd === "daily" || cmd === "deliver" ? cmd : `tool:${cmd}`, m ? makeAlerter(m, { to: process.env.ALERT_TO || process.env.SMTP_USER, from: f }) : null)
       .then((r) => console.error(`[egress] ${cmd}: ${r.runMb} MB this run${r.cycleMb != null ? `, ${r.cycleMb} MB this billing cycle` : ""}`)).catch(() => {});
   }
   await pool.end();

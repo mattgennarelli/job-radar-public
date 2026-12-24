@@ -30,7 +30,9 @@ describe("source health after ingest", () => {
     expect((await run(all())).alerts).toHaveLength(0);                                   // once per ET day
   });
   it("not-ok when more than 10% of sources fail; 2 of 20 (10%) without matches is ok", async () => {
-    expect((await run(all(["greenhouse:s1", "greenhouse:s2"]))).report.failures).toEqual([]);
+    const few = await run(all(["greenhouse:s1", "greenhouse:s2"]));
+    expect(few.report.failures).toEqual([]);
+    expect(few.alerts[0]).toMatch(/2 source\(s\) failed; the run continued[\s\S]*greenhouse:s1: HTTP 429/);
     const bad = await run(all(["greenhouse:s1", "greenhouse:s2", "greenhouse:s3"]));
     expect(bad.report.failures[0]).toMatchObject({ stage: "ingest-sources", error: expect.stringMatching(/^3 of 20 sources failed \(15\.0%\)$/) });
   });
@@ -40,12 +42,11 @@ describe("source health after ingest", () => {
     expect(r.alerts).toHaveLength(1);
     expect(r.report.failures).toEqual([]);
   });
-  it("not-ok when any failed source has postings an active user can still be shown", async () => {
+  it("a failed source with postings a user can still be shown alerts, and the run stays ok", async () => {
     await pool.query("insert into postings (id, source_id, company, title, url, dedupe_key) values ('greenhouse:s5:1', 5, 'Co', 'T', 'https://x/1', 'k1')");
     await pool.query("insert into matches (user_id, posting_id, status, filter_pass) values ($1, 'greenhouse:s5:1', 'new', true)", [userId]);
     const r = await run(all(["greenhouse:s5"]));
-    expect(r.report.failures[0]!.error).toMatch(/1 of 20 sources failed \(5\.0%\); with active matches: greenhouse:s5/);
-    await pool.query("update matches set status='applied'");
-    expect((await run(all(["greenhouse:s5"]))).report.failures).toEqual([]);
+    expect(r.report.failures).toEqual([]);
+    expect(r.alerts[0]).toMatch(/1 of 20 sources failed \(5\.0%\); with active matches: greenhouse:s5/);
   });
 });

@@ -34,19 +34,19 @@ export async function insertFakeData(db: pg.Client, userIds: Record<string, stri
       const posting = `fake:${person.key}:${i}`;
       const company = COMPANIES[(i + n * 3) % COMPANIES.length]!, title = `${TITLES[i % TITLES.length]!}${i >= TITLES.length * COMPANIES.length ? " II" : ""}`;
       const place = CITIES[i % CITIES.length]!, category = CATEGORIES[i % CATEGORIES.length]!;
-      const facts: PostingFacts = {
-        seniority: "analyst", employment_type: "full_time", yoe_min: 1, yoe_max: 3, pay_min: i % 4 === 0 ? null : 85000 + i * 1000, pay_max: i % 4 === 0 ? null : 110000 + i * 1000,
-        pay_period: i % 4 === 0 ? null : "year", pay_currency: "USD", locations: [{ ...place, country: "US" }], workplace: i % 3 === 0 ? "remote" : "hybrid", remote_scope: null, start_date: null, deadline: null,
-        function_tags: [category.toLowerCase().replace(" ", "_")], requirements: [],
-      } as PostingFacts;
       const requirements = [
         { text: "Forecasting in Excel", type: "required", kind: "skill", status: "met", cited: [{ line: 4, text: person.resume[3]! }], note: "" },
         { text: "1-3 years of analyst experience", type: "required", kind: "yoe", status: i % 3 === 0 ? "partial" : "met", cited: [{ line: 3, text: person.resume[2]! }], note: "About two years so far." },
         { text: "CPIM certification", type: "preferred", kind: "cert", status: "not_met", cited: [], note: "No certification is listed." },
         { text: "SQL", type: "required", kind: "tool", status: "unclear", cited: [], note: "The resume does not mention it." },
       ];
-      await db.query("insert into postings (id, source_id, company, title, url, posted, dedupe_key, closed_at) values ($1,$2,$3,$4,$5,$6,$1,$7)",
-        [posting, source, company, title, `https://jobs.example.test/${person.key}/${i}`, new Date(Date.now() - i * 86_400_000).toISOString().slice(0, 10), i === 5 ? new Date() : null]);
+      const facts: PostingFacts = {
+        seniority: "analyst", employment_type: "full_time", yoe_min: 1, yoe_max: 3, pay_min: i % 4 === 0 ? null : 85000 + i * 1000, pay_max: i % 4 === 0 ? null : 110000 + i * 1000,
+        pay_period: i % 4 === 0 ? null : "year", pay_currency: "USD", locations: [{ ...place, country: "US" }], workplace: i % 3 === 0 ? "remote" : "hybrid", remote_scope: null, start_date: null, deadline: null,
+        function_tags: [category.toLowerCase().replace(" ", "_")], requirements: requirements.map(({ text, type, kind }) => ({ text, type, kind })),
+      } as PostingFacts;
+      await db.query("insert into postings (id, source_id, company, title, url, posted, dedupe_key, closed_at, location) values ($1,$2,$3,$4,$5,$6,$1,$7,$8)",
+        [posting, source, company, title, `https://jobs.example.test/${person.key}/${i}`, new Date(Date.now() - i * 86_400_000).toISOString().slice(0, 10), i === 5 ? new Date() : null, `${place.city}, ${place.state}`]);
       await db.query("insert into posting_extracts (posting_id, facts, model) values ($1,$2,'fake')", [posting, facts]);
       await db.query(
         "insert into matches (user_id, posting_id, filter_pass, score, verify_result, profile_version, criteria_version, delivered_at, digest_position) values ($1,$2,true,$3,$4,1,1,$5,$6)",

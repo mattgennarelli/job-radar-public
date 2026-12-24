@@ -17,5 +17,7 @@ export async function signedRpc(db: SupabaseClient, userId: string, fn: "web_sav
   if (!secret) throw new Error("WEB_WRITE_SECRET is not set");
   const payload = JSON.stringify({ ...body, uid: userId, exp: Math.floor(Date.now() / 1000) + 60 });
   const { error } = await db.rpc(fn, { p_payload: payload, p_signature: createHmac("sha256", secret).update(payload).digest("hex") });
-  return error ? { ok: false, error: explain(error.message) } : { ok: true };
+  if (!error) return { ok: true };
+  console.error(`${fn} failed: ${error.code} ${error.message}`.slice(0, 500));
+  return { ok: false, error: explain(error.message) };
 }

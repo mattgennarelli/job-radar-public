@@ -111,7 +111,7 @@ export function scoreV2(crit: Pick<CriteriaConfig, "rank" | "hard" | "category_m
   const dl = i.facts.deadline ? Math.ceil((new Date(`${i.facts.deadline}T23:59:59Z`).getTime() - i.now.getTime()) / DAY) : null;
   const deadline = dl != null && dl >= 0 && dl <= sc.deadline.within_days ? sc.deadline.boost : 1;
   const m = multipliers(crit.rank, { company: i.company, facts: i.facts, reqs: i.reqs, locationHint: `${i.location ?? ""} ${i.title ?? ""}` });
-  const catW = crit.category_mode.type === "weight" ? (crit.category_mode.weights[i.category] ?? 1) : 1;
+  const catW = crit.rank.category_weights?.[i.category] ?? (crit.category_mode.type === "weight" ? (crit.category_mode.weights[i.category] ?? 1) : 1);
   const prefs = m.seniority * m.location * m.pay * m.start * m.company * catW;
   const fit_tiebreak = Math.max(0, Math.min(100, i.fit)) * 1e-4;
   const score = Math.round(base * category * level * recency * deadline * prefs * 100) / 100 + fit_tiebreak;

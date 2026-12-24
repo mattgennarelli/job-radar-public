@@ -51,7 +51,7 @@ export function JobRow({ job }: { job: Card }) {
         {job.category ? <span className="flag">{job.category}</span> : null}
         {job.closed ? <span className="flag closed">Closed</span> : null}
         {job.recheck ? <span className="flag">Being checked again</span> : null}
-        {job.ids.length > 1 ? <span className="flag">{job.ids.length} postings</span> : null}
+        {job.ids.length > 1 ? <span className="flag" title={`This job was posted ${job.ids.length} times, for example for different offices or on different job sites. They are shown once, and your status and notes apply to all of them.`}>Listed {job.ids.length} times</span> : null}
         {job.notes && !open ? <span className="flag">Has a note</span> : null}
       </p>
       <div className="jobrow">

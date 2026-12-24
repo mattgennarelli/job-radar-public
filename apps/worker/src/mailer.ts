@@ -34,10 +34,11 @@ export function smtpMailer(o: { user: string; appPassword: string; host?: string
 }
 
 /** Provider flag: MAIL_PROVIDER=smtp (default, Gmail) | resend. Returns null when the chosen provider isn't configured. */
+/** `||`, not `??`: a workflow passes an unset repository variable as an empty string. */
 export function mailerFromEnv(env: Record<string, string | undefined>): { mailer: Mailer | null; provider: "smtp" | "resend"; from: string } {
   const provider = (env.MAIL_PROVIDER ?? "smtp") === "resend" ? "resend" : "smtp";
-  if (provider === "resend") return { provider, mailer: env.RESEND_API_KEY ? resendMailer(env.RESEND_API_KEY) : null, from: env.MAIL_FROM ?? "Job Radar <radar@localhost>" };
-  return { provider, mailer: env.SMTP_USER && env.SMTP_APP_PASSWORD ? smtpMailer({ user: env.SMTP_USER, appPassword: env.SMTP_APP_PASSWORD }) : null, from: env.MAIL_FROM ?? `Job Radar <${env.SMTP_USER ?? "radar@localhost"}>` };
+  if (provider === "resend") return { provider, mailer: env.RESEND_API_KEY ? resendMailer(env.RESEND_API_KEY) : null, from: env.MAIL_FROM || "Job Radar <radar@localhost>" };
+  return { provider, mailer: env.SMTP_USER && env.SMTP_APP_PASSWORD ? smtpMailer({ user: env.SMTP_USER, appPassword: env.SMTP_APP_PASSWORD }) : null, from: env.MAIL_FROM || `Job Radar <${env.SMTP_USER || "radar@localhost"}>` };
 }
 
 /** Dry-run mailer: writes the message to disk and sends nothing. */
@@ -62,8 +63,11 @@ export const unsubUrl = (base: string, secret: string, userId: string) => `${bas
 export function makeAlerter(mailer: Mailer | null, o: { to?: string; from?: string }) {
   return async (subject: string, body: string) => {
     console.error(`[ALERT] ${subject}\n${body}`);
-    if (!mailer || !o.to || !o.from) return;
-    try { await mailer.send({ from: o.from, to: o.to, subject: `[job-radar] ${subject}`, html: `<pre>${body.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre>`, text: body }); }
+    if (!mailer || !o.to || !o.from) { console.error(`[ALERT] NOT emailed: ${!mailer ? "no mailer" : !o.to ? "no recipient" : "no sender"} configured`); return; }
+    try {
+      const { id } = await mailer.send({ from: o.from, to: o.to, subject: `[job-radar] ${subject}`, html: `<pre>${body.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre>`, text: body });
+      console.error(`[ALERT] emailed, message id ${id}`);
+    }
     catch (e) { console.error(`[ALERT] could not send alert email: ${(e as Error).message}`); }
   };
 }

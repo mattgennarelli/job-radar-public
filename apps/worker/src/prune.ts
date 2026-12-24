@@ -1,5 +1,5 @@
 import { parseCriteria } from "./metros.js";
-import { applyHardFilters, candidateYoe, CriteriaConfig, effectiveTags, ParsedProfile, type PostingFacts } from "@job-radar/core";
+import { applyHardFilters, candidateYoe, categoryAdmits, CriteriaConfig, effectiveTags, ParsedProfile, type PostingFacts } from "@job-radar/core";
 import type pg from "pg";
 import { slimFacts } from "./db.js";
 
@@ -10,7 +10,7 @@ import { slimFacts } from "./db.js";
  */
 export async function pruneDescriptions(pool: pg.Pool, opts: { dryRun?: boolean; /** pre-extract filter: an unextracted posting it keeps is pending extraction and keeps its text */ prefilter?: (p: { title: string; location: string | null; company: string }) => { keep: boolean } } = {}): Promise<{ open: number; kept: number; pruned: number; bytesFreed: number; unextractedPruned: number }> {
   const users = (await pool.query<{ config: unknown; resume_text: string; parsed_profile: unknown }>("select c.config, p.resume_text, p.parsed_profile from users u join criteria c on c.user_id=u.id join profiles p on p.user_id=u.id")).rows
-    .map((u) => { const crit = parseCriteria(u.config); return { crit, resume: u.resume_text, yoe: candidateYoe(u.resume_text, ParsedProfile.parse(u.parsed_profile)), tags: new Set(crit.categories.filter((c) => c.enabled).flatMap((c) => c.function_tags)) }; });
+    .map((u) => { const crit = parseCriteria(u.config); return { crit, resume: u.resume_text, yoe: candidateYoe(u.resume_text, ParsedProfile.parse(u.parsed_profile)), cats: crit.categories.filter((c) => c.enabled) }; });
   const matched = new Set((await pool.query<{ id: string }>("select distinct posting_id id from matches where verify_result is not null and verify_result->>'category' <> 'other'")).rows.map((r) => r.id));
   const rows = (await pool.query<{ id: string; company: string; title: string; location: string | null; facts: PostingFacts | null; has: boolean; pruned: boolean; bytes: number }>(
     `select p.id, p.company, p.title, p.location, ${slimFacts("e")} facts, p.description is not null has, coalesce((p.feed_meta->>'pruned')::boolean, false) pruned, coalesce(pg_column_size(p.description),0) bytes
@@ -20,7 +20,7 @@ export async function pruneDescriptions(pool: pg.Pool, opts: { dryRun?: boolean;
     let keep = matched.has(r.id) || (!r.facts && !!opts.prefilter?.({ title: r.title, location: r.location, company: r.company }).keep);
     if (!keep && r.facts) {
       const facts = { ...r.facts, function_tags: effectiveTags(r.title, r.facts.function_tags ?? []) };
-      keep = users.some((u) => facts.function_tags.some((t) => u.tags.has(t)) && applyHardFilters(u.crit.hard, { title: r.title, company: r.company, facts }, { candidateYoe: u.yoe, resumeText: u.resume }).pass);
+      keep = users.some((u) => u.cats.some((c) => categoryAdmits(c, facts.function_tags, r.title)) && applyHardFilters(u.crit.hard, { title: r.title, company: r.company, facts }, { candidateYoe: u.yoe, resumeText: u.resume }).pass);
     }
     if (keep) { kept++; continue; }
     if (!r.facts) unextracted++;                            // never extracted = failed the pre-extract filter for every user

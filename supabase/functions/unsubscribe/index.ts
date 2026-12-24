@@ -11,7 +11,8 @@ async function sig(secret: string, userId: string): Promise<string> {
   return [...mac].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 const timingSafeEqual = (a: string, b: string) => a.length === b.length && [...a].reduce((x, c, i) => x | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
-const page = (msg: string, status = 200) => new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:-apple-system,Arial,sans-serif;max-width:480px;margin:15vh auto;padding:0 16px"><h2>${msg}</h2></body>`, { status, headers: { "content-type": "text/html; charset=utf-8" } });
+// plain text: Supabase serves function responses as text/plain on its own domain
+const page = (msg: string, status = 200) => new Response(msg, { status, headers: { "content-type": "text/plain; charset=utf-8" } });
 
 Deno.serve(async (req) => {
   const url = new URL(req.url);

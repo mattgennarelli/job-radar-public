@@ -2,7 +2,7 @@ import { parseCriteria } from "./metros.js";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import {
-  categoryTitleOk, roleTextOf, effectiveTags, applyHardFilters, AGENCY_TEXT_SQL, AI_WORK_SQL, AI_GIG_SQL, candidateYoe, rankScore, assertUrlsFromPostings, fnv1a, verifySignature, categoryEmbedText, cosine, enabledCategories, firstSentence, groupSimilar, officeText, payShort, pickRepresentative, preferredGeos, postingEmbedText, summarizeRequirements, collapseTitle, checkVerify, costUsd, CriteriaConfig, finalScore, multipliers, ParsedProfile,
+  categoryTitleOk, categoryAdmits, roleTextOf, effectiveTags, applyHardFilters, AGENCY_TEXT_SQL, AI_WORK_SQL, AI_GIG_SQL, candidateYoe, rankScore, assertUrlsFromPostings, fnv1a, verifySignature, categoryEmbedText, cosine, enabledCategories, firstSentence, groupSimilar, officeText, payShort, pickRepresentative, preferredGeos, postingEmbedText, summarizeRequirements, collapseTitle, checkVerify, costUsd, CriteriaConfig, finalScore, multipliers, ParsedProfile,
   pickDaily, renderDigest, VERIFY_MODEL, verifySystem, verifyUser, categoryOnlySystem, categoryOnlyUser, levelFitFromFacts, VerifyOutput, type CheckedVerify, type CutReason, type DigestItem, type PostingFacts,
 } from "@job-radar/core";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -135,9 +135,11 @@ export async function dryRunUser(pool: pg.Pool, email: string, opts: { /** pool 
     const r = applyHardFilters(crit.hard, { title: c.title, company: c.company, facts: c.facts, agencyText: c.agency_text, aiGig: c.ai_gig }, { candidateYoe: candYoe, resumeText: u.resume_text });
     if (!r.pass) { bump(r.reason); continue; }
     afterHard.push(c);
-    const hits = c.facts.function_tags.filter((t) => tagRank.has(t));
-    if (!hits.length) { noTag.push({ c, flags: r.flags }); continue; }
-    survivors.push({ c, flags: r.flags, tagScore: hits.reduce((a, t) => a + 1 / (1 + tagRank.get(t)!), 0), catNames: new Set(cats.filter((cat) => c.facts.function_tags.some((t) => cat.function_tags.includes(t))).map((cat) => cat.name)) });
+    const admitting = cats.filter((cat) => categoryAdmits(cat, c.facts.function_tags, c.title));
+    if (!admitting.length) { noTag.push({ c, flags: r.flags }); continue; }
+    const hits = c.facts.function_tags.filter((t) => admitting.some((cat) => cat.function_tags.includes(t)));
+    // a title-only category has no tag to rank by: count the title match as the strongest signal
+    survivors.push({ c, flags: r.flags, tagScore: hits.length ? hits.reduce((a, t) => a + 1 / (1 + tagRank.get(t)!), 0) : 1, catNames: new Set(admitting.map((cat) => cat.name)) });
   }
 
   // ---- embedding fallback: no tag overlap -> admit if the posting is close to an enabled category description ----

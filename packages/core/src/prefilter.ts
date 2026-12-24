@@ -1,4 +1,5 @@
 import type { CriteriaConfig } from "./criteria.js";
+import { containsPhrase } from "./phrases.js";
 
 /**
  * Pre-extraction filter: decide from RAW feed fields (title, location text, company) whether a posting could
@@ -55,9 +56,8 @@ function locationReason(h: CriteriaConfig["hard"], loc: string | null): string |
 
 function userReason(c: CriteriaConfig, p: RawForPrefilter): string | null {
   const h = c.hard;
-  const t = p.title.toLowerCase();
-  if (h.company_block?.some((x) => p.company.toLowerCase().includes(x.toLowerCase()))) return "company_blocked";
-  if (h.title_exclude?.some((x) => t.includes(x.toLowerCase()))) return "title_excluded";
+  if (containsPhrase(p.company, h.company_block)) return "company_blocked";
+  if (containsPhrase(p.title, h.title_exclude)) return "title_excluded";
   if (h.seniority_excluded.includes("intern") && INTERN_TITLE.test(p.title)) return "intern_excluded";
   return locationReason(h, p.location);
 }

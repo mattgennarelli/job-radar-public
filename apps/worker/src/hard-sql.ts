@@ -1,4 +1,4 @@
-import type { CriteriaConfig } from "@job-radar/core";
+import { titleGated, type CriteriaConfig, phrasePatterns } from "@job-radar/core";
 
 /**
  * The hard filters that can be decided from posting columns + extracted facts, as a SQL WHERE fragment, so only candidate rows leave the database.
@@ -17,7 +17,7 @@ const IMPLIED_YOE_SQL = "case (facts->>'seniority') when 'senior_ic' then 4 when
 // title keywords that force a function tag (core/tags.ts); kept loose on purpose
 const TITLE_TAG_RE = "(deployed engineer|forward[ -]+deployed|solutions? engineer|deployment strategist|customer engineer|biz[ -]?ops|business operations|strategy.{0,6}operations|strategic (operations|initiatives)|business strategy|chief of staff|founder|special projects|product (manager|management))";
 
-export function hardSql(crit: Pick<CriteriaConfig, "hard" | "rank" | "match" | "categories">, o: { candidateYoe: number | null; cats: { function_tags: string[] }[]; tagFilter: boolean; skip?: string[] }): HardSql {
+export function hardSql(crit: Pick<CriteriaConfig, "hard" | "rank" | "match" | "categories">, o: { candidateYoe: number | null; cats: { function_tags: string[]; tags_source?: "manual" | "derived"; title_include?: string[] }[]; tagFilter: boolean; skip?: string[] }): HardSql {
   const h = crit.hard; const params: unknown[] = [];
   const P = (v: unknown) => { params.push(v); return `$${params.length}`; };
   const skip = new Set(o.skip ?? []); let grp = "";
@@ -25,8 +25,8 @@ export function hardSql(crit: Pick<CriteriaConfig, "hard" | "rank" | "match" | "
   const f = "e.facts";
 
   grp = "block";
-  for (const c of h.company_block ?? []) inner.push(`position(${P(lc(c))} in lower(p.company)) = 0`);
-  for (const t of h.title_exclude ?? []) inner.push(`position(${P(lc(t))} in lower(p.title)) = 0`);
+  for (const x of phrasePatterns(h.company_block)) inner.push(`p.company !~* ${P(x)}`);
+  for (const x of phrasePatterns(h.title_exclude)) inner.push(`p.title !~* ${P(x)}`);
   grp = "emp";
   inner.push(`(coalesce(${f}->>'employment_type','unknown') = 'unknown' or ${f}->>'employment_type' = any(${P(h.employment_types)}::text[]))`);
   if (h.seniority_excluded.length) inner.push(`not (coalesce(${f}->>'seniority','') = any(${P(h.seniority_excluded)}::text[]))`);
@@ -45,11 +45,12 @@ export function hardSql(crit: Pick<CriteriaConfig, "hard" | "rank" | "match" | "
   };
   const locs = `jsonb_array_elements(case when jsonb_typeof(${f}->'locations') = 'array' then ${f}->'locations' else '[]'::jsonb end)`;
   const hasReal = `exists (select 1 from ${locs} l where ${real("l")})`;
-  const anyLocal = `exists (select 1 from ${locs} l where ${real("l")} and (${h.locations.map((g) => geoSql("l", g)).join(" or ") || "false"}))`;
+  // built only where it is used: a parameter no condition mentions makes Postgres reject the whole query ("anywhere" with places listed)
+  const anyLocal = () => `exists (select 1 from ${locs} l where ${real("l")} and (${h.locations.map((g) => geoSql("l", g)).join(" or ") || "false"}))`;
   if (h.location_mode === "local_only") {
-    inner.push(`(${anyLocal} or (not ${hasReal} and not (${f}->>'workplace' = 'remote' and coalesce(${f}->>'remote_scope','') <> 'tied_to_location')))`);
+    inner.push(`(${anyLocal()} or (not ${hasReal} and not (${f}->>'workplace' = 'remote' and coalesce(${f}->>'remote_scope','') <> 'tied_to_location')))`);
   } else if (h.location_mode === "local_or_remote_anywhere") {
-    inner.push(`(not ${hasReal} or ${anyLocal} or (${f}->>'workplace' = 'remote' and ${f}->>'remote_scope' in ('anywhere','country')))`);
+    inner.push(`(not ${hasReal} or ${anyLocal()} or (${f}->>'workplace' = 'remote' and ${f}->>'remote_scope' in ('anywhere','country')))`);
   }
   if (h.locations_excluded?.length) {
     const ex = h.locations_excluded;
@@ -68,8 +69,14 @@ export function hardSql(crit: Pick<CriteriaConfig, "hard" | "rank" | "match" | "
   grp = "tags";
   // ---- category tags (any overlap, or a title that forces a tag) ----
   if (o.tagFilter) {
-    const tags = [...new Set(o.cats.flatMap((c) => c.function_tags))];
-    inner.push(`(${f}->'function_tags' ?| ${P(tags)}::text[] or p.title ~* ${P(TITLE_TAG_RE)})`);
+    const tags = [...new Set(o.cats.filter((c) => !titleGated(c)).flatMap((c) => c.function_tags))];
+    // a title-gated category brings a row only when the title matches too, so a broad tag doesn't pull thousands of rows
+    const gated = o.cats.filter(titleGated).map((c) => {
+      const title = `p.title ~* ${P(c.title_include!.join("|"))}`;
+      return c.function_tags.length ? `(${f}->'function_tags' ?| ${P(c.function_tags)}::text[] and ${title})` : title;
+    });
+    const any = [`${f}->'function_tags' ?| ${P(tags)}::text[]`, ...gated, `p.title ~* ${P(TITLE_TAG_RE)}`];
+    inner.push(`(${any.join(" or ")})`);
   }
 
   // ---- experience: stated years (exact), seniority-implied years (when no Senior Associate exemption can apply) ----
